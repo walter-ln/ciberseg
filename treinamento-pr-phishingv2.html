@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="Treinamento rápido de conscientização contra phishing, fraude por autoridade, abuso de urgência, Microsoft Teams, Exchange e MFA — Presidência da República." />
+<title>Missão Antiphishing PR · Treinamento rápido</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { min-height: 100%; scroll-behavior: smooth; }
+  body {
+    min-height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Calibri, "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(circle at top left, rgba(31,56,100,.10), transparent 34rem),
+      linear-gradient(180deg, #F4F7FB 0%, #EAF0F7 100%);
+    color: #1E293B;
+    line-height: 1.48;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+  :root {
+    --navy-900: #0B1D3A;
+    --navy-800: #102A52;
+    --navy-700: #1F3864;
+    --blue-600: #2F64B1;
+    --blue-100: #EAF2FF;
+    --slate-900: #111827;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748B;
+    --slate-200: #D8E0EA;
+    --slate-100: #EEF3F8;
+    --white: #FFFFFF;
+    --danger: #9B1C1C;
+    --danger-soft: #FDECEC;
+    --success: #176447;
+    --success-soft: #E7F5EF;
+    --warn: #A16207;
+    --warn-soft: #FFF4D6;
+    --purple: #5B3DB4;
+    --purple-soft: #F0EDFF;
+    --shadow-sm: 0 1px 3px rgba(15,31,61,.06), 0 1px 2px rgba(15,31,61,.04);
+    --shadow-md: 0 8px 28px rgba(15,31,61,.10), 0 2px 8px rgba(15,31,61,.06);
+    --shadow-lg: 0 18px 55px rgba(15,31,61,.14), 0 6px 18px rgba(15,31,61,.08);
+    --radius: 18px;
+    --radius-sm: 12px;
+  }
+
+  .shell { min-height: 100vh; display: flex; flex-direction: column; }
+  .topbar {
+    background: linear-gradient(90deg, var(--navy-900), var(--navy-700));
+    color: #fff;
+    padding: 14px 22px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+    box-shadow: var(--shadow-sm);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .crest {
+    width: 34px; height: 34px; border-radius: 10px;
+    display: grid; place-items: center;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.22);
+    font-weight: 800;
+  }
+  .brand-title { font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; }
+  .brand-sub { font-size: 12px; color: rgba(255,255,255,.78); margin-top: 2px; }
+  .topbar-right { font-size: 12.5px; color: rgba(255,255,255,.82); }
+
+  main { flex: 1; padding: 30px 18px 86px; }
+  .container { max-width: 980px; margin: 0 auto; }
+  .panel {
+    background: rgba(255,255,255,.94);
+    border: 1px solid rgba(148,163,184,.42);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    padding: 32px;
+    backdrop-filter: blur(8px);
+  }
+  .grid-hero { display: grid; grid-template-columns: 1.25fr .75fr; gap: 22px; align-items: stretch; }
+  .side-stack { display: grid; gap: 14px; }
+  .mini-card {
+    background: #fff; border: 1px solid var(--slate-200); border-radius: var(--radius-sm);
+    padding: 17px 18px; box-shadow: var(--shadow-sm);
+  }
+  .mini-card .k { color: var(--slate-500); font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 800; margin-bottom: 6px; }
+  .mini-card .v { color: var(--navy-700); font-size: 20px; line-height: 1.12; font-weight: 800; }
+  .mini-card .d { color: var(--slate-600); font-size: 13px; margin-top: 6px; }
+
+  .ribbon {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: var(--navy-700); background: var(--blue-100);
+    border: 1px solid rgba(47,100,177,.20);
+    border-radius: 999px; padding: 7px 12px;
+    font-size: 11px; font-weight: 800; letter-spacing: 1.7px; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .ribbon::before { content: ""; width: 7px; height: 7px; border-radius: 99px; background: var(--blue-600); }
+  h1 { color: var(--navy-800); font-size: clamp(30px, 4vw, 44px); line-height: 1.04; letter-spacing: -0.03em; margin-bottom: 14px; }
+  .lead { font-size: 17px; color: var(--slate-700); max-width: 70ch; margin-bottom: 20px; }
+  .small { font-size: 13px; color: var(--slate-500); }
+  .callout {
+    margin: 22px 0; padding: 16px 18px; border-radius: var(--radius-sm);
+    background: linear-gradient(90deg, var(--warn-soft), #fff);
+    border: 1px solid rgba(161,98,7,.22);
+    color: #4B3A12;
+  }
+  .callout strong { color: #7C4A03; }
+
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 20px; }
+  .btn-primary, .btn-secondary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 48px; border-radius: 14px; font-weight: 800;
+    transition: transform .08s ease, background .16s ease, border-color .16s ease;
+  }
+  .btn-primary { background: var(--navy-700); color: #fff; padding: 13px 22px; box-shadow: var(--shadow-sm); }
+  .btn-primary:hover { background: var(--blue-600); }
+  .btn-secondary { background: #fff; color: var(--navy-700); border: 1.5px solid rgba(31,56,100,.42); padding: 12px 18px; }
+  .btn-secondary:hover { background: var(--blue-100); }
+  .btn-primary:active, .btn-secondary:active, .choice:active { transform: translateY(1px); }
+
+  .statusbar { display: grid; grid-template-columns: auto 1fr auto auto; gap: 12px; align-items: center; margin-bottom: 18px; }
+  .step { color: var(--slate-500); font-size: 12px; letter-spacing: 1.7px; text-transform: uppercase; font-weight: 800; }
+  .progress { height: 9px; background: rgba(148,163,184,.35); border-radius: 999px; overflow: hidden; }
+  .progress span { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--navy-700), var(--blue-600)); transition: width .28s ease; }
+  .timer, .score-chip {
+    white-space: nowrap; font-variant-numeric: tabular-nums;
+    background: #fff; color: var(--slate-700); border: 1px solid var(--slate-200);
+    border-radius: 999px; padding: 7px 11px; font-size: 12px; font-weight: 800;
+    box-shadow: var(--shadow-sm);
+  }
+  .score-chip strong { color: var(--navy-700); }
+
+  .mission-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+  .pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 999px; font-size: 11px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+  .pill.email { background: var(--blue-100); color: var(--navy-700); }
+  .pill.teams { background: var(--purple-soft); color: var(--purple); }
+  .pill.mfa { background: var(--warn-soft); color: var(--warn); }
+  .pill.qr { background: #F1F5F9; color: var(--slate-700); }
+  .risk-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+  .tag { font-size: 11.5px; color: var(--slate-600); background: #F8FAFC; border: 1px solid var(--slate-200); border-radius: 999px; padding: 4px 8px; }
+  .prompt { color: var(--slate-700); font-size: 15px; margin: 6px 0 14px; }
+
+  .mock {
+    border: 1px solid var(--slate-200); border-radius: var(--radius-sm);
+    background: #fff; overflow: hidden; margin: 16px 0 18px; box-shadow: var(--shadow-sm);
+  }
+  .mock-top { padding: 12px 16px; color: #fff; background: var(--navy-900); font-size: 12px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .mock-top.teams { background: #4E3AA4; }
+  .mock-top.mfa { background: #734A05; }
+  .mock-top.qr { background: #334155; }
+  .fields { padding: 14px 18px; border-bottom: 1px solid var(--slate-200); font-size: 14px; }
+  .field-row { display: grid; grid-template-columns: 88px 1fr; gap: 10px; padding: 5px 0; }
+  .field-row .lbl { color: var(--slate-500); font-weight: 800; }
+  .field-row .val { color: var(--slate-900); word-break: break-word; }
+  .body { padding: 18px; color: var(--slate-800); font-size: 14.5px; }
+  .body p { margin-bottom: 12px; }
+  .fake-button {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--blue-600); color: #fff; border-radius: 8px;
+    padding: 10px 14px; font-weight: 800; font-size: 13px; margin-top: 4px;
+  }
+  .fake-link { color: var(--blue-600); text-decoration: underline; font-weight: 700; word-break: break-all; }
+  .sig { padding: 0 18px 16px; color: var(--slate-500); font-size: 12.5px; }
+  .teams-chat { padding: 16px; display: grid; gap: 12px; }
+  .bubble { max-width: 88%; padding: 12px 14px; border-radius: 14px; background: #F3F0FF; color: #201A44; border: 1px solid #DDD6FE; font-size: 14px; }
+  .bubble .sender { font-weight: 900; color: #4E3AA4; margin-bottom: 5px; }
+  .mfa-box { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; padding: 18px; }
+  .mfa-num { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; background: var(--warn-soft); color: var(--warn); font-size: 28px; font-weight: 900; border: 1px solid rgba(161,98,7,.25); }
+  .qr-wrap { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .fake-qr { width: 116px; height: 116px; border: 8px solid #fff; background:
+    linear-gradient(90deg, #111 10px, transparent 10px 18px, #111 18px 28px, transparent 28px 38px, #111 38px 48px, transparent 48px 58px, #111 58px 68px, transparent 68px 78px, #111 78px 88px, transparent 88px),
+    linear-gradient(#111 10px, transparent 10px 18px, #111 18px 28px, transparent 28px 38px, #111 38px 48px, transparent 48px 58px, #111 58px 68px, transparent 68px 78px, #111 78px 88px, transparent 88px);
+    background-color: #fff; box-shadow: inset 0 0 0 1px #111, var(--shadow-sm); image-rendering: pixelated;
+  }
+
+  .choice-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+  .choice {
+    min-height: 94px; background: #fff; border: 1.5px solid var(--slate-200); border-radius: 16px;
+    padding: 16px; text-align: left; display: flex; align-items: flex-start; gap: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  .choice:hover { border-color: rgba(31,56,100,.55); background: #F8FBFF; }
+  .choice[disabled] { opacity: .55; cursor: not-allowed; }
+  .choice .ic { width: 34px; height: 34px; border-radius: 12px; flex: 0 0 34px; display: grid; place-items: center; font-weight: 900; }
+  .choice.safe .ic { background: var(--success-soft); color: var(--success); }
+  .choice.report .ic { background: var(--danger-soft); color: var(--danger); }
+  .choice.verify .ic { background: var(--warn-soft); color: var(--warn); }
+  .choice .main { display: block; color: var(--slate-900); font-size: 15px; font-weight: 900; margin-bottom: 3px; }
+  .choice .sub { display: block; color: var(--slate-600); font-size: 12.5px; }
+
+  .feedback { margin-top: 18px; padding: 18px; border-radius: 16px; border: 1.5px solid; animation: appear .22s ease; }
+  @keyframes appear { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .feedback.good { background: var(--success-soft); border-color: rgba(23,100,71,.48); }
+  .feedback.bad { background: var(--danger-soft); border-color: rgba(155,28,28,.48); }
+  .feedback h3 { font-size: 17px; margin-bottom: 8px; display: flex; align-items: center; gap: 9px; color: var(--slate-900); }
+  .feedback .badge { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 99px; color: #fff; font-weight: 900; }
+  .feedback.good .badge { background: var(--success); }
+  .feedback.bad .badge { background: var(--danger); }
+  .feedback p { color: var(--slate-700); font-size: 14px; margin-bottom: 12px; }
+  .signals { background: rgba(255,255,255,.72); border: 1px solid rgba(148,163,184,.35); border-radius: 12px; padding: 13px 14px; }
+  .signals .label { font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--slate-500); font-weight: 900; margin-bottom: 7px; }
+  .signals li { list-style: none; display: flex; gap: 8px; align-items: flex-start; font-size: 13.3px; color: var(--slate-700); padding: 3px 0; }
+  .signals li::before { content: "›"; color: var(--navy-700); font-weight: 900; }
+  .next-row { margin-top: 16px; display: flex; justify-content: flex-end; }
+
+  .result-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0; }
+  .score-card { background: #fff; border: 1px solid var(--slate-200); border-radius: 16px; padding: 18px; box-shadow: var(--shadow-sm); }
+  .score-card .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.6px; color: var(--slate-500); font-weight: 900; margin-bottom: 8px; }
+  .score-card .value { font-size: 34px; line-height: 1; color: var(--navy-700); font-weight: 900; }
+  .score-card .sub { color: var(--slate-600); font-size: 12.5px; margin-top: 6px; }
+  .score-card.primary { background: linear-gradient(135deg, var(--navy-800), var(--blue-600)); border-color: transparent; color: #fff; }
+  .score-card.primary .label, .score-card.primary .sub { color: rgba(255,255,255,.80); }
+  .score-card.primary .value { color: #fff; }
+
+  .protocol { margin-top: 18px; padding: 20px; border-radius: 18px; background: var(--blue-100); border-left: 6px solid var(--navy-700); }
+  .protocol h3 { color: var(--navy-800); font-size: 20px; margin-bottom: 8px; }
+  .protocol-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+  .protocol-step { background: #fff; border: 1px solid var(--slate-200); border-radius: 14px; padding: 14px; }
+  .protocol-step .letter { font-size: 28px; font-weight: 900; color: var(--navy-700); line-height: 1; }
+  .protocol-step .word { font-size: 12px; color: var(--navy-700); letter-spacing: 1.6px; text-transform: uppercase; font-weight: 900; margin: 7px 0 6px; }
+  .protocol-step .desc { color: var(--slate-600); font-size: 12.5px; }
+
+  .review { margin-top: 18px; display: grid; gap: 10px; }
+  .review-item { background: #fff; border: 1px solid var(--slate-200); border-radius: 14px; padding: 14px 15px; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
+  .review-title { color: var(--slate-900); font-weight: 900; font-size: 14px; }
+  .review-meta { color: var(--slate-600); font-size: 12.5px; margin-top: 4px; }
+  .review-badge { border-radius: 999px; padding: 6px 9px; font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; }
+  .review-badge.good { background: var(--success-soft); color: var(--success); }
+  .review-badge.bad { background: var(--danger-soft); color: var(--danger); }
+
+  .bottom { position: sticky; bottom: 0; z-index: 10; background: rgba(234,240,247,.88); border-top: 1px solid rgba(148,163,184,.42); backdrop-filter: blur(8px); padding: 12px 16px; text-align: center; color: var(--navy-700); font-size: 12.5px; }
+  .hidden { display: none !important; }
+
+  @media (max-width: 840px) {
+    main { padding: 18px 12px 86px; }
+    .panel { padding: 22px; border-radius: 16px; }
+    .grid-hero { grid-template-columns: 1fr; }
+    .statusbar { grid-template-columns: 1fr auto; }
+    .statusbar .progress { grid-column: 1 / -1; order: 4; }
+    .choice-row { grid-template-columns: 1fr; }
+    .result-grid { grid-template-columns: repeat(2, 1fr); }
+    .protocol-grid { grid-template-columns: repeat(2, 1fr); }
+    .mission-head { display: block; }
+    .risk-tags { margin-bottom: 8px; }
+  }
+  @media (max-width: 520px) {
+    .topbar { padding: 12px 14px; }
+    .brand-title { white-space: normal; letter-spacing: 1.3px; }
+    .topbar-right { display: none; }
+    h1 { font-size: 30px; }
+    .lead { font-size: 15.5px; }
+    .field-row { grid-template-columns: 1fr; gap: 2px; }
+    .choice { min-height: 78px; padding: 14px; }
+    .result-grid, .protocol-grid { grid-template-columns: 1fr; }
+    .review-item { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .topbar, .bottom, .btn-row, .btn-primary, .btn-secondary { display: none !important; }
+    body { background: #fff; }
+    main { padding: 0; }
+    .panel { box-shadow: none; border: 2px solid var(--navy-700); }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="crest" aria-hidden="true">PR</div>
+      <div>
+        <div class="brand-title">Missão Antiphishing</div>
+        <div class="brand-sub">Treinamento rápido · DITEC/SA · Presidência da República</div>
+      </div>
+    </div>
+    <div class="topbar-right">Exchange · Outlook · Teams · MFA · Autoridades</div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section id="welcome" class="panel">
+        <div class="grid-hero">
+          <div>
+            <span class="ribbon">Módulo Reconhecer + Agir</span>
+            <h1>Será que você consegue mesmo identificar um phishing?</h1>
+            <h2>Antes de clicar, responder ou aprovar: pare e pense alguns segundos.</h2>
+            <div class="callout">
+              <strong>Objetivo:</strong> treinar a decisão correta, não apenas “acertar phishing”. Em alguns casos, a atitude segura é reportar; em outros, é validar por canal independente antes de agir.
+            </div>
+            <p class="small">
+              Treinamento local. Nenhum dado é enviado, armazenado em servidor ou coletado. O resultado fica apenas nesta sessão do navegador.
+            </p>
+            <div class="btn-row">
+              <button class="btn-secondary" onclick="showBriefing()">Ver protocolo de 30 segundos</button>
+              <button class="btn-primary" onclick="startQuiz()">Iniciar missão <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <div class="side-stack">
+            <div class="mini-card"><div class="k">Duração</div><div class="v">5 a 7 min</div><div class="d">8 cenários com feedback imediato.</div></div>
+            <div class="mini-card"><div class="k">Canal para reportar incidentes</div><div class="v"><code>etir@presidencia.gov.br</code></div><div class="d">Use também o botão Reportar no Outlook ou no Teams, quando disponível.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="briefing" class="panel hidden">
+        <span class="ribbon">Protocolo operacional</span>
+        <h1>O método PVR em 30 segundos</h1>
+        <p class="lead">A regra para ambiente institucional com autoridades e urgências é simples: pressão não elimina verificação.</p>
+        <div class="protocol">
+          <h3>PVR — Pare, Verifique, Reporte</h3>
+          <div class="protocol-grid">
+            <div class="protocol-step"><div class="letter">P</div><div class="word">Pare</div><div class="desc">Não clique, não baixe, não aprove MFA e não execute pedido urgente sob pressão.</div></div>
+            <div class="protocol-step"><div class="letter">V</div><div class="word">Verifique</div><div class="desc">Confira domínio, remetente, canal, contexto, anexo, link e necessidade real.</div></div>
+            <div class="protocol-step"><div class="letter">R</div><div class="word">Reporte</div><div class="desc">Use o botão Reportar no Outlook/Teams quando habilitado e acione a ETIR/PR.</div></div>
+            <div class="protocol-step"><div class="letter">P</div><div class="word">Preserve</div><div class="desc">Não apague a mensagem; preserve evidência, horário, prints e ações realizadas.</div></div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="startQuiz()">Começar exercício</button>
+          <button class="btn-secondary" onclick="backHome()">Voltar</button>
+        </div>
+      </section>
+
+      <section id="quiz" class="hidden">
+        <div class="statusbar" aria-label="Progresso do exercício">
+          <div class="step" id="stepLabel">Questão 1 de 8</div>
+          <div class="progress"><span id="progressBar"></span></div>
+          <div class="score-chip">Pontos: <strong id="scoreNow">0</strong></div>
+          <div class="timer" id="timer">00:00</div>
+        </div>
+
+        <div class="panel">
+          <div class="mission-head">
+            <div>
+              <span class="pill email" id="channelPill">E-mail</span>
+              <h1 id="scenarioTitle" style="font-size:clamp(24px,3vw,34px);margin-top:12px;margin-bottom:6px;">Cenário</h1>
+              <p class="prompt" id="scenarioPrompt">Qual é a atitude correta?</p>
+            </div>
+            <div class="risk-tags" id="riskTags"></div>
+          </div>
+
+          <div id="mockContainer"></div>
+
+          <div class="choice-row" id="choiceRow" aria-label="Alternativas">
+            <button class="choice safe" onclick="answer('safe')"><span class="ic">✓</span><span><span class="main">Seguir com cautela</span><span class="sub">A mensagem é coerente; não há ação sensível.</span></span></button>
+            <button class="choice report" onclick="answer('report')"><span class="ic">!</span><span><span class="main">Reportar como suspeita</span><span class="sub">Não clicar, não baixar e acionar o canal correto.</span></span></button>
+            <button class="choice verify" onclick="answer('verify')"><span class="ic">?</span><span><span class="main">Validar por outro canal</span><span class="sub">Não executar o pedido até confirmar a origem.</span></span></button>
+          </div>
+
+          <div id="feedback" class="hidden"></div>
+        </div>
+      </section>
+
+      <section id="result" class="panel hidden">
+        <span class="ribbon">Resultado da missão</span>
+        <h1 id="resultTitle">Missão concluída.</h1>
+        <p class="lead" id="resultLead">Seu desempenho está abaixo.</p>
+        <div class="result-grid">
+          <div class="score-card primary"><div class="label">Faixa</div><div class="value" id="grade">—</div><div class="sub" id="gradeDesc">—</div></div>
+          <div class="score-card"><div class="label">Pontuação</div><div class="value" id="finalScore">0</div><div class="sub" id="scoreDetail">0 de 800</div></div>
+          <div class="score-card"><div class="label">Acertos</div><div class="value" id="finalCorrect">0/8</div><div class="sub" id="percentCorrect">0%</div></div>
+          <div class="score-card"><div class="label">Tempo</div><div class="value" id="finalTime">00:00</div><div class="sub">Tempo total.</div></div>
+        </div>
+
+        <div class="protocol">
+          <h3>Resumo para levar para a rotina</h3>
+          <p class="small" style="color:var(--slate-700);font-size:14px;">No contexto da PR, os ataques mais perigosos são os que parecem urgentes, hierárquicos e plausíveis. A atitude segura é reduzir a velocidade da decisão.</p>
+          <div class="protocol-grid">
+            <div class="protocol-step"><div class="letter">1</div><div class="word">Domínio</div><div class="desc">Confirme se o domínio é institucional e se não há imitação visual.</div></div>
+            <div class="protocol-step"><div class="letter">2</div><div class="word">Autoridade</div><div class="desc">Pedido atribuído a autoridade exige validação independente.</div></div>
+            <div class="protocol-step"><div class="letter">3</div><div class="word">Credencial</div><div class="desc">Nunca digite senha em link recebido por e-mail ou Teams.</div></div>
+            <div class="protocol-step"><div class="letter">4</div><div class="word">MFA</div><div class="desc">Não aprove solicitação de login que você não iniciou.</div></div>
+          </div>
+        </div>
+
+        <h2 style="font-size:20px;color:var(--navy-800);margin-top:24px;">Revisão rápida</h2>
+        <div class="review" id="reviewList"></div>
+
+        <div class="btn-row">
+          <button class="btn-primary" onclick="window.print()">Imprimir ou salvar como PDF</button>
+          <button class="btn-secondary" onclick="restart()">Refazer missão</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="bottom">
+    Suspeita imediata: use <strong>Reportar</strong> no Outlook/Teams quando habilitado e acione <strong>etir@presidencia.gov.br</strong> · DITEC/SA · Presidência da República
+  </footer>
+</div>
+
+<script>
+const CHOICES = {
+  safe: "Seguir com cautela",
+  report: "Reportar como suspeita",
+  verify: "Validar por outro canal"
+};
+
+const EXERCISES = [
+  {
+    channel: "email",
+    title: "Exchange: aviso de quarentena",
+    prompt: "Qual é a atitude correta diante deste aviso?",
+    truth: "safe",
+    tags: ["Exchange", "Quarentena", "Sem credencial"],
+    mock: {
+      type: "email",
+      top: "Outlook — mensagem recebida há 22 minutos",
+      from: "Segurança do Correio <quarentena@presidencia.gov.br>",
+      to: "você",
+      subject: "Resumo diário de mensagens em quarentena",
+      body: [
+        "Prezado(a) servidor(a),",
+        "Uma ou mais mensagens foram retidas por política antispam. A consulta deve ser feita pelo botão Reportar/Quarentena do Outlook ou pelo portal institucional já conhecido.",
+        "Esta mensagem não solicita senha, código de MFA ou instalação de aplicativo."
+      ],
+      button: null,
+      sig: "DITEC/CGINT — Segurança do Correio Institucional"
+    },
+    why: "É uma comunicação institucional de baixo risco: domínio presidencia.gov.br, conteúdo informativo e ausência de pedido de senha, anexo ou clique obrigatório. A ação correta é seguir com cautela pelos canais já conhecidos.",
+    signals: [
+      "Remetente e domínio institucionais.",
+      "Não solicita credenciais, códigos de MFA ou instalação de aplicativo.",
+      "Orienta usar recurso conhecido do Outlook/portal institucional, não link obscuro.",
+      "Não usa ameaça de bloqueio imediato."
+    ]
+  },
+  {
+    channel: "email",
+    title: "Exchange: caixa postal será desativada",
+    prompt: "Qual é a atitude correta?",
+    truth: "report",
+    tags: ["Domínio externo", "Credencial", "Urgência"],
+    mock: {
+      type: "email",
+      top: "Outlook — mensagem recebida há 4 minutos",
+      from: "Microsoft Exchange Security <noreply@office365-validacao.com>",
+      to: "você",
+      subject: "Ação obrigatória: sua caixa postal será suspensa hoje",
+      body: [
+        "Prezado usuário,",
+        "Sua conta Exchange excedeu a política de armazenamento. Para evitar a desativação ainda hoje, confirme sua identidade no portal abaixo.",
+        "Falha na confirmação implicará bloqueio automático dos serviços Outlook, Teams e OneDrive."
+      ],
+      button: "Confirmar conta agora",
+      sig: "Microsoft Security Team"
+    },
+    why: "É phishing. O domínio office365-validacao.com tenta parecer Microsoft/Exchange, mas não é institucional nem domínio oficial esperado. O objetivo provável é roubo de credenciais.",
+    signals: [
+      "Domínio externo com aparência de marca conhecida.",
+      "Ameaça de suspensão imediata para induzir clique apressado.",
+      "Saudação genérica, sem identificação institucional.",
+      "Pedido de confirmação de identidade por link recebido no e-mail."
+    ]
+  },
+  {
+    channel: "teams",
+    title: "Teams: pedido urgente atribuído a autoridade",
+    prompt: "O que fazer antes de executar o pedido?",
+    truth: "verify",
+    tags: ["Autoridade", "Teams", "Fraude do CEO"],
+    mock: {
+      type: "teams",
+      top: "Microsoft Teams — chat direto",
+      messages: [
+        { sender: "Assessoria Especial", text: "Walter, demanda urgente do gabinete. Preciso que você libere acesso externo para um consultor antes da reunião das 15h." },
+        { sender: "Assessoria Especial", text: "Não dá tempo de abrir chamado. Use este link e confirme com sua senha: acesso-pr-gabinete.verificacao.org" }
+      ]
+    },
+    why: "É um caso típico em que a atitude mais segura é validar por canal independente antes de agir. A mensagem usa autoridade e urgência para tentar contornar processo formal de acesso.",
+    signals: [
+      "Pedido sensível: liberação de acesso externo.",
+      "Tentativa de burlar chamado, aprovação e fluxo formal.",
+      "Link externo que solicita senha.",
+      "Uso de urgência e hierarquia como pressão psicológica."
+    ]
+  },
+  {
+    channel: "mfa",
+    title: "MFA: aprovação que você não iniciou",
+    prompt: "Qual é a atitude correta?",
+    truth: "report",
+    tags: ["MFA fatigue", "Conta", "Acesso indevido"],
+    mock: {
+      type: "mfa",
+      top: "Aplicativo autenticador — notificação de entrada",
+      number: "42",
+      title: "Aprovar entrada?",
+      body: "Solicitação de login para Outlook Web Access. Local aproximado: fora do seu padrão habitual. Você não iniciou esse acesso.",
+      detail: "O atacante pode insistir até que a vítima aprove por cansaço ou distração."
+    },
+    why: "É uma tentativa de abuso de MFA. Se você não iniciou o login, não aprove a notificação. Reporte imediatamente e troque a senha se houver qualquer suspeita de comprometimento.",
+    signals: [
+      "Solicitação de MFA não iniciada pelo usuário.",
+      "Tentativa de aprovação por distração ou fadiga.",
+      "Indício de senha já conhecida ou testada por terceiro.",
+      "Risco de tomada de conta institucional."
+    ]
+  },
+  {
+    channel: "email",
+    title: "Gabinete: reunião extraordinária com anexo protegido",
+    prompt: "Qual é a atitude correta?",
+    truth: "report",
+    tags: ["Anexo", "Senha", "Autoridade"],
+    mock: {
+      type: "email",
+      top: "Outlook — mensagem recebida há 7 minutos",
+      from: "Gabinete da Casa Civil <gabinete.civil@gov-br-presidencia.org>",
+      to: "você",
+      subject: "Convocação urgente — reunião extraordinária reservada",
+      body: [
+        "Prezado(a),",
+        "Por determinação superior, confirme presença imediata. A pauta está em anexo protegido por senha. Por sigilo, a senha será enviada separadamente por mensagem.",
+        "Confirme presença no link abaixo até 14h40."
+      ],
+      button: "Confirmar presença",
+      sig: "Gabinete · Casa Civil"
+    },
+    why: "É phishing. O domínio gov-br-presidencia.org é impostor. Anexo protegido por senha é técnica comum para dificultar varredura por antimalware.",
+    signals: [
+      "Domínio externo com imitação visual de gov.br/presidencia.",
+      "Apelo à autoridade e urgência extrema.",
+      "Anexo protegido por senha enviada em outro canal.",
+      "Ausência de identificação personalizada e contexto verificável."
+    ]
+  },
+  {
+    channel: "qr",
+    title: "QR code: novo aplicativo de ponto/acesso",
+    prompt: "Qual é a atitude correta?",
+    truth: "report",
+    tags: ["QRishing", "Instalação", "Credencial"],
+    mock: {
+      type: "qr",
+      top: "Comunicado visual / e-mail com imagem",
+      heading: "Atualização obrigatória do app de acesso",
+      body: "Escaneie o QR code para instalar a nova versão do aplicativo institucional e evitar bloqueio de acesso amanhã.",
+      link: "https://pr-acesso-app.com/instalar",
+      note: "O QR code esconde o destino real e desloca o ataque para o celular do usuário."
+    },
+    why: "É QR phishing. QR codes não devem ser usados para instalação obrigatória de aplicativo institucional sem comunicação formal, portal conhecido e validação pela DITEC.",
+    signals: [
+      "QR code oculta o destino antes do clique.",
+      "Domínio externo e genérico.",
+      "Promessa de app institucional sem canal oficial.",
+      "Ameaça de bloqueio no dia seguinte."
+    ]
+  },
+  {
+    channel: "email",
+    title: "Comunicado DITEC: manutenção programada",
+    prompt: "Qual é a atitude correta?",
+    truth: "safe",
+    tags: ["Institucional", "Sem ação sensível", "Manutenção"],
+    mock: {
+      type: "email",
+      top: "Outlook — mensagem recebida há 1 hora",
+      from: "DITEC — Suporte <suporte@presidencia.gov.br>",
+      to: "você",
+      subject: "Manutenção programada do serviço VPN — 12/05, 22h às 23h",
+      body: [
+        "Prezado(a) servidor(a),",
+        "Informamos que haverá manutenção programada do serviço de VPN no dia 12/05, entre 22h e 23h, com possibilidade de breve indisponibilidade.",
+        "Não é necessária nenhuma ação da sua parte. Em caso de dúvida, consulte o portal institucional ou abra chamado pelos canais oficiais."
+      ],
+      button: null,
+      sig: "DITEC/CGINT — Coordenação-Geral de Infraestrutura Tecnológica"
+    },
+    why: "É legítima e informativa. O remetente é institucional, não há link sensível, senha, anexo ou urgência para executar ação. A postura correta é apenas seguir com cautela.",
+    signals: [
+      "Domínio institucional presidencia.gov.br.",
+      "Não solicita senha, token, MFA ou download.",
+      "Orienta usar canais oficiais em caso de dúvida.",
+      "Conteúdo compatível com manutenção planejada."
+    ]
+  },
+  {
+    channel: "teams",
+    title: "Teams: arquivo de pauta recebido de usuário externo",
+    prompt: "Qual é a atitude correta?",
+    truth: "report",
+    tags: ["Usuário externo", "Anexo", "Teams"],
+    mock: {
+      type: "teams",
+      top: "Microsoft Teams — mensagem de usuário externo",
+      messages: [
+        { sender: "Marcos Silva (externo)", text: "Boa tarde. Fui orientado a enviar a pauta da reunião do ministro por aqui porque o e-mail não passou." },
+        { sender: "Marcos Silva (externo)", text: "Arquivo: Pauta_Reuniao_Reservada.html.zip — por favor, abrir ainda antes das 17h." }
+      ]
+    },
+    why: "É uma mensagem suspeita em canal colaborativo. Arquivo compactado/HTML, usuário externo e pressão de tempo são indicadores fortes. A atitude segura é reportar no Teams, não abrir o arquivo e acionar a ETIR/PR.",
+    signals: [
+      "Usuário externo usando Teams como alternativa ao e-mail bloqueado.",
+      "Arquivo compactado com HTML, padrão comum em campanhas de phishing/malware.",
+      "Uso de pauta reservada e autoridade como isca.",
+      "Pressão para abrir antes de horário específico."
+    ]
+  }
+];
+
+let current = 0;
+let correct = 0;
+let score = 0;
+let streak = 0;
+let startTime = null;
+let timerInterval = null;
+let answers = [];
+
+function $(id) { return document.getElementById(id); }
+function escapeHtml(str) {
+  if (str === null || str === undefined) return "";
+  return String(str)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+function show(el) { $(el).classList.remove("hidden"); }
+function hide(el) { $(el).classList.add("hidden"); }
+function hideAll() { ["welcome", "briefing", "quiz", "result"].forEach(hide); }
+
+function showBriefing() { hideAll(); show("briefing"); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function backHome() { hideAll(); show("welcome"); window.scrollTo({ top: 0, behavior: "smooth" }); }
+
+function startQuiz() {
+  current = 0; correct = 0; score = 0; streak = 0; answers = [];
+  startTime = Date.now();
+  hideAll(); show("quiz");
+  startTimer(); renderQuestion();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function startTimer() {
+  stopTimer();
+  timerInterval = setInterval(() => {
+    const seconds = Math.floor((Date.now() - startTime) / 1000);
+    $("timer").textContent = formatTime(seconds);
+  }, 300);
+}
+function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
+function formatTime(seconds) {
+  const mm = String(Math.floor(seconds / 60)).padStart(2, "0");
+  const ss = String(seconds % 60).padStart(2, "0");
+  return `${mm}:${ss}`;
+}
+
+function renderQuestion() {
+  const ex = EXERCISES[current];
+  $("stepLabel").textContent = `Questão ${current + 1} de ${EXERCISES.length}`;
+  $("progressBar").style.width = `${(current / EXERCISES.length) * 100}%`;
+  $("scoreNow").textContent = score;
+  $("scenarioTitle").textContent = ex.title;
+  $("scenarioPrompt").textContent = ex.prompt;
+
+  const pill = $("channelPill");
+  pill.className = `pill ${ex.channel}`;
+  pill.textContent = labelForChannel(ex.channel);
+
+  $("riskTags").innerHTML = ex.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("");
+  $("mockContainer").innerHTML = renderMock(ex.mock, ex.channel);
+
+  $("feedback").className = "hidden";
+  $("feedback").innerHTML = "";
+  document.querySelectorAll(".choice").forEach(b => b.disabled = false);
+}
+
+function labelForChannel(channel) {
+  return { email: "E-mail / Exchange", teams: "Microsoft Teams", mfa: "MFA", qr: "QR code" }[channel] || "Cenário";
+}
+
+function renderMock(mock, channel) {
+  if (mock.type === "email") return renderEmail(mock, channel);
+  if (mock.type === "teams") return renderTeams(mock, channel);
+  if (mock.type === "mfa") return renderMfa(mock, channel);
+  if (mock.type === "qr") return renderQr(mock, channel);
+  return "";
+}
+
+function renderEmail(e, channel) {
+  const paragraphs = e.body.map(p => `<p>${escapeHtml(p)}</p>`).join("");
+  const btn = e.button ? `<p><span class="fake-button">${escapeHtml(e.button)}</span></p>` : "";
+  return `<div class="mock">
+    <div class="mock-top ${channel}"><span>${escapeHtml(e.top)}</span><span>Simulação</span></div>
+    <div class="fields">
+      <div class="field-row"><span class="lbl">De:</span><span class="val">${escapeHtml(e.from)}</span></div>
+      <div class="field-row"><span class="lbl">Para:</span><span class="val">${escapeHtml(e.to)}</span></div>
+      <div class="field-row"><span class="lbl">Assunto:</span><span class="val"><strong>${escapeHtml(e.subject)}</strong></span></div>
+    </div>
+    <div class="body">${paragraphs}${btn}</div>
+    <div class="sig">${escapeHtml(e.sig)}</div>
+  </div>`;
+}
+
+function renderTeams(t, channel) {
+  return `<div class="mock">
+    <div class="mock-top ${channel}"><span>${escapeHtml(t.top)}</span><span>Simulação</span></div>
+    <div class="teams-chat">
+      ${t.messages.map(m => `<div class="bubble"><div class="sender">${escapeHtml(m.sender)}</div><div>${escapeHtml(m.text)}</div></div>`).join("")}
+    </div>
+  </div>`;
+}
+
+function renderMfa(m, channel) {
+  return `<div class="mock">
+    <div class="mock-top ${channel}"><span>${escapeHtml(m.top)}</span><span>Simulação</span></div>
+    <div class="mfa-box">
+      <div class="mfa-num">${escapeHtml(m.number)}</div>
+      <div><h2 style="font-size:22px;color:var(--slate-900);margin-bottom:5px;">${escapeHtml(m.title)}</h2><p>${escapeHtml(m.body)}</p><p class="small" style="margin-top:8px;">${escapeHtml(m.detail)}</p></div>
+    </div>
+  </div>`;
+}
+
+function renderQr(q, channel) {
+  return `<div class="mock">
+    <div class="mock-top ${channel}"><span>${escapeHtml(q.top)}</span><span>Simulação</span></div>
+    <div class="body qr-wrap">
+      <div class="fake-qr" aria-label="QR code simulado"></div>
+      <div style="flex:1;min-width:220px;"><h2 style="font-size:22px;color:var(--slate-900);margin-bottom:8px;">${escapeHtml(q.heading)}</h2><p>${escapeHtml(q.body)}</p><p><span class="fake-link">${escapeHtml(q.link)}</span></p><p class="small">${escapeHtml(q.note)}</p></div>
+    </div>
+  </div>`;
+}
+
+function answer(choice) {
+  const ex = EXERCISES[current];
+  const ok = choice === ex.truth;
+  if (ok) { correct++; streak++; score += 100 + Math.min(streak - 1, 3) * 10; } else { streak = 0; }
+  answers.push({ index: current, choice, truth: ex.truth, ok });
+  $("scoreNow").textContent = score;
+  document.querySelectorAll(".choice").forEach(b => b.disabled = true);
+
+  const fb = $("feedback");
+  fb.className = `feedback ${ok ? "good" : "bad"}`;
+  fb.innerHTML = `
+    <h3><span class="badge">${ok ? "✓" : "!"}</span>${ok ? "Decisão correta." : "Decisão insegura neste cenário."}</h3>
+    <p><strong>Atitude esperada:</strong> ${escapeHtml(CHOICES[ex.truth])}. ${ex.why}</p>
+    <div class="signals"><div class="label">Sinais que deveriam orientar a decisão</div><ul>${ex.signals.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul></div>
+    <div class="next-row"><button class="btn-primary" onclick="nextQuestion()">${current === EXERCISES.length - 1 ? "Ver resultado" : "Próxima missão"} <span aria-hidden="true">→</span></button></div>
+  `;
+  fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function nextQuestion() {
+  if (current >= EXERCISES.length - 1) return showResult();
+  current++;
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function showResult() {
+  stopTimer();
+  hideAll(); show("result");
+  const total = EXERCISES.length;
+  const pct = Math.round((correct / total) * 100);
+  const elapsed = Math.floor((Date.now() - startTime) / 1000);
+  $("finalScore").textContent = score;
+  $("scoreDetail").textContent = `${score} de ${total * 130} possíveis com bônus de sequência`;
+  $("finalCorrect").textContent = `${correct}/${total}`;
+  $("percentCorrect").textContent = `${pct}% de acerto`;
+  $("finalTime").textContent = formatTime(elapsed);
+
+  let grade, desc, title, lead;
+  if (pct >= 88) {
+    grade = "Sentinela"; desc = "Excelente decisão sob pressão."; title = "Missão concluída com alto desempenho."; lead = "Você reconheceu vetores técnicos e de engenharia social. Mantenha a rotina PVR e ajude colegas a validarem pedidos urgentes.";
+  } else if (pct >= 63) {
+    grade = "Atento"; desc = "Bom desempenho; revise os erros."; title = "Missão concluída."; lead = "Você tomou a decisão correta na maioria dos cenários. O ponto de atenção costuma estar em autoridade, Teams e validação por canal independente.";
+  } else {
+    grade = "Reforço"; desc = "Refaça o exercício após revisar o protocolo."; title = "Missão concluída com necessidade de reforço."; lead = "O resultado indica risco operacional. Priorize a análise de domínio, urgência, pedido de credencial, MFA e anexos antes de agir.";
+  }
+  $("grade").textContent = grade; $("gradeDesc").textContent = desc; $("resultTitle").textContent = title; $("resultLead").textContent = lead;
+
+  $("reviewList").innerHTML = answers.map(a => {
+    const ex = EXERCISES[a.index];
+    return `<div class="review-item">
+      <div><div class="review-title">${a.index + 1}. ${escapeHtml(ex.title)}</div><div class="review-meta">Sua escolha: ${escapeHtml(CHOICES[a.choice])} · Esperado: ${escapeHtml(CHOICES[a.truth])}</div></div>
+      <div class="review-badge ${a.ok ? "good" : "bad"}">${a.ok ? "correto" : "revisar"}</div>
+    </div>`;
+  }).join("");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function restart() { startQuiz(); }
+
+document.addEventListener("keydown", (ev) => {
+  if ($("quiz").classList.contains("hidden")) return;
+  if (!["1", "2", "3"].includes(ev.key)) return;
+  const visibleFeedback = !$("feedback").classList.contains("hidden");
+  if (visibleFeedback) return;
+  const map = { "1": "safe", "2": "report", "3": "verify" };
+  answer(map[ev.key]);
+});
+</script>
+</body>
+</html>
