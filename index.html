@@ -1,795 +1,532 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="Treinamento rápido de conscientização contra phishing, fraude por autoridade, abuso de urgência, Microsoft Teams, Exchange e MFA — Presidência da República." />
-<title>Missão Antiphishing PR · Treinamento rápido</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Treinamento prático de conscientização contra phishing e golpes por e-mail, Teams, celular e QR code. Presidência da República.">
+<title>Missão Antiphishing PR · Treinamento</title>
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { min-height: 100%; scroll-behavior: smooth; }
-  body {
-    min-height: 100%;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Calibri, "Helvetica Neue", Arial, sans-serif;
-    background:
-      radial-gradient(circle at top left, rgba(31,56,100,.10), transparent 34rem),
-      linear-gradient(180deg, #F4F7FB 0%, #EAF0F7 100%);
-    color: #1E293B;
-    line-height: 1.48;
-    -webkit-font-smoothing: antialiased;
-  }
-  button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
-  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0B2A4A;--navy2:#16406B;--blue:#0078D4;--blue-d:#005A9E;--lb:#5AB0FF;--gold:#F2B705;
+  --ink:#1F1F1F;--ink2:#444;--mut:#666;--line:#E1E1E1;--bg:#F3F5F8;
+  --good:#107C41;--good-s:#E6F4EA;--bad:#B3261E;--bad-s:#FCE8E6;--warn:#8A5A00;--warn-s:#FFF4CE;
+  --owa-top:#000;--owa-tile:#0072C6;--owa-search:#E6F0FA;--owa-fold:#F4F4F4;--owa-sel:#CDE6F7;
+  --r:14px;
+}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI","Segoe UI Web (West European)",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.hidden{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-  :root {
-    --navy-900: #0B1D3A;
-    --navy-800: #102A52;
-    --navy-700: #1F3864;
-    --blue-600: #2F64B1;
-    --blue-100: #EAF2FF;
-    --slate-900: #111827;
-    --slate-700: #334155;
-    --slate-600: #475569;
-    --slate-500: #64748B;
-    --slate-200: #D8E0EA;
-    --slate-100: #EEF3F8;
-    --white: #FFFFFF;
-    --danger: #9B1C1C;
-    --danger-soft: #FDECEC;
-    --success: #176447;
-    --success-soft: #E7F5EF;
-    --warn: #A16207;
-    --warn-soft: #FFF4D6;
-    --purple: #5B3DB4;
-    --purple-soft: #F0EDFF;
-    --shadow-sm: 0 1px 3px rgba(15,31,61,.06), 0 1px 2px rgba(15,31,61,.04);
-    --shadow-md: 0 8px 28px rgba(15,31,61,.10), 0 2px 8px rgba(15,31,61,.06);
-    --shadow-lg: 0 18px 55px rgba(15,31,61,.14), 0 6px 18px rgba(15,31,61,.08);
-    --radius: 18px;
-    --radius-sm: 12px;
-  }
+/* barra institucional */
+.top{background:var(--navy);color:#fff;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top .b{display:flex;align-items:center;gap:12px}
+.top .crest{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);font-weight:800;font-size:13px}
+.top .t1{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.top .t2{font-size:12px;color:#BCCADB}
+.flag{display:flex;height:4px}.flag i{flex:1;background:#1E9E4A}.flag i+i{background:var(--gold)}
+.top .r{font-size:12.5px;color:#BCCADB}
 
-  .shell { min-height: 100vh; display: flex; flex-direction: column; }
-  .topbar {
-    background: linear-gradient(90deg, var(--navy-900), var(--navy-700));
-    color: #fff;
-    padding: 14px 22px;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 16px; flex-wrap: wrap;
-    box-shadow: var(--shadow-sm);
-  }
-  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .crest {
-    width: 34px; height: 34px; border-radius: 10px;
-    display: grid; place-items: center;
-    background: rgba(255,255,255,.12);
-    border: 1px solid rgba(255,255,255,.22);
-    font-weight: 800;
-  }
-  .brand-title { font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; }
-  .brand-sub { font-size: 12px; color: rgba(255,255,255,.78); margin-top: 2px; }
-  .topbar-right { font-size: 12.5px; color: rgba(255,255,255,.82); }
+main{max-width:1180px;margin:0 auto;padding:28px 16px 90px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px rgba(11,42,74,.08);padding:32px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue-d);background:#E6F0FA;border-radius:999px;padding:6px 12px;margin-bottom:14px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;color:var(--navy);margin-bottom:12px}
+.lead{font-size:18px;color:var(--ink2);max-width:66ch}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:28px}
+.side{display:grid;gap:14px;align-content:start}
+.mini{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;background:#FAFBFC}
+.mini .k{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.mini .v{font-size:19px;font-weight:700;color:var(--navy)}
+.mini .d{font-size:13px;color:var(--mut);margin-top:4px}
+.pausa{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:22px 0 6px}
+.pausa div{border-radius:12px;background:#F2F2F7;padding:12px}
+.pausa b{display:block;font-size:26px;color:var(--blue);line-height:1}
+.pausa span{display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-top:6px}
+.pausa small{display:block;font-size:12px;color:var(--mut);margin-top:3px}
+.note{font-size:13px;color:var(--mut);margin-top:16px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.bp,.bs{min-height:48px;border-radius:12px;padding:12px 22px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.bp{background:var(--navy);color:#fff}.bp:hover{background:var(--navy2)}
+.bs{border:1.5px solid #C9D3DF;color:var(--navy);background:#fff}.bs:hover{background:#F2F6FB}
+.bp:focus-visible,.bs:focus-visible,.ch:focus-visible,.lk:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
-  main { flex: 1; padding: 30px 18px 86px; }
-  .container { max-width: 980px; margin: 0 auto; }
-  .panel {
-    background: rgba(255,255,255,.94);
-    border: 1px solid rgba(148,163,184,.42);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-md);
-    padding: 32px;
-    backdrop-filter: blur(8px);
-  }
-  .grid-hero { display: grid; grid-template-columns: 1.25fr .75fr; gap: 22px; align-items: stretch; }
-  .side-stack { display: grid; gap: 14px; }
-  .mini-card {
-    background: #fff; border: 1px solid var(--slate-200); border-radius: var(--radius-sm);
-    padding: 17px 18px; box-shadow: var(--shadow-sm);
-  }
-  .mini-card .k { color: var(--slate-500); font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 800; margin-bottom: 6px; }
-  .mini-card .v { color: var(--navy-700); font-size: 20px; line-height: 1.12; font-weight: 800; }
-  .mini-card .d { color: var(--slate-600); font-size: 13px; margin-top: 6px; }
+/* status */
+.status{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;margin-bottom:14px}
+.step{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--mut)}
+.prog{height:8px;border-radius:99px;background:#DCE3EC;overflow:hidden}.prog span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--navy),var(--blue));transition:width .3s}
+.chip{font-size:12px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 11px;font-variant-numeric:tabular-nums}
 
-  .ribbon {
-    display: inline-flex; align-items: center; gap: 9px;
-    color: var(--navy-700); background: var(--blue-100);
-    border: 1px solid rgba(47,100,177,.20);
-    border-radius: 999px; padding: 7px 12px;
-    font-size: 11px; font-weight: 800; letter-spacing: 1.7px; text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-  .ribbon::before { content: ""; width: 7px; height: 7px; border-radius: 99px; background: var(--blue-600); }
-  h1 { color: var(--navy-800); font-size: clamp(30px, 4vw, 44px); line-height: 1.04; letter-spacing: -0.03em; margin-bottom: 14px; }
-  .lead { font-size: 17px; color: var(--slate-700); max-width: 70ch; margin-bottom: 20px; }
-  .small { font-size: 13px; color: var(--slate-500); }
-  .callout {
-    margin: 22px 0; padding: 16px 18px; border-radius: var(--radius-sm);
-    background: linear-gradient(90deg, var(--warn-soft), #fff);
-    border: 1px solid rgba(161,98,7,.22);
-    color: #4B3A12;
-  }
-  .callout strong { color: #7C4A03; }
+.qhead{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:12px;flex-wrap:wrap}
+.qhead h2{font-size:clamp(20px,2.6vw,28px);color:var(--navy);line-height:1.15}
+.qhead p{color:var(--ink2);margin-top:4px}
+.canal{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;border-radius:99px;padding:5px 10px;margin-bottom:8px}
+.c-email{background:#E6F0FA;color:var(--blue-d)}.c-teams{background:#EDEBFA;color:#4B3FA0}.c-cel{background:var(--warn-s);color:var(--warn)}.c-qr{background:#EEF1F4;color:#334}
+.sim{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--bad);border:1.5px solid var(--bad);border-radius:6px;padding:3px 8px;white-space:nowrap}
 
-  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 20px; }
-  .btn-primary, .btn-secondary {
-    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    min-height: 48px; border-radius: 14px; font-weight: 800;
-    transition: transform .08s ease, background .16s ease, border-color .16s ease;
-  }
-  .btn-primary { background: var(--navy-700); color: #fff; padding: 13px 22px; box-shadow: var(--shadow-sm); }
-  .btn-primary:hover { background: var(--blue-600); }
-  .btn-secondary { background: #fff; color: var(--navy-700); border: 1.5px solid rgba(31,56,100,.42); padding: 12px 18px; }
-  .btn-secondary:hover { background: var(--blue-100); }
-  .btn-primary:active, .btn-secondary:active, .choice:active { transform: translateY(1px); }
+/* ---------- OWA ---------- */
+.owa{border:1px solid #C8C8C8;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08);font-family:"Segoe UI",-apple-system,Roboto,Arial,sans-serif}
+.browser{background:#F1F3F4;padding:8px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #DADCE0}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:#FF5F57}.dots i+i{background:#FEBC2E}.dots i+i+i{background:#28C840}
+.url{flex:1;background:#fff;border-radius:99px;padding:5px 14px;font-size:13px;color:#3C4043;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.url b{font-weight:400;color:#202124}
+.owabar{display:flex;align-items:stretch;height:46px;background:var(--owa-top);color:#fff}
+.waffle{width:50px;background:var(--owa-tile);display:grid;place-items:center}
+.waffle i{display:grid;grid-template-columns:repeat(3,4px);gap:3px}.waffle i b{width:4px;height:4px;background:#fff}
+.owabar .app{padding:0 16px;display:flex;align-items:center;font-size:19px;font-weight:300}
+.owabar .sp{flex:1}
+.owabar .ic{width:46px;display:grid;place-items:center;border-left:1px solid #333;font-size:16px}
+.owabar .av{width:46px;background:#E1E1E1;display:grid;place-items:center;color:#777;font-size:18px}
+.cmd{display:flex;align-items:center;gap:18px;height:42px;background:var(--owa-search);padding:0 14px;font-size:14px;color:#333}
+.cmd .srch{width:230px;color:#666;display:flex;justify-content:space-between}
+.cmd .new{color:#333}.cmd .new::before{content:"⊕ ";color:var(--owa-tile)}
+.owabody{display:grid;grid-template-columns:190px 300px 1fr;min-height:440px}
+.fold{background:var(--owa-fold);padding:12px 0;font-size:14px;color:#333}
+.fold div{padding:7px 16px 7px 30px}
+.fold .h{padding-left:16px;font-weight:400;color:#333}
+.fold .sel{background:var(--owa-sel);font-weight:600}
+.fold .n{float:right;color:var(--owa-tile);font-weight:600}
+.list{border-right:1px solid var(--line);font-size:13px;overflow:hidden}
+.list .lh{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px 8px;font-size:19px;font-weight:300}
+.list .lh span{font-size:13px;color:var(--owa-tile)}
+.item{padding:9px 14px;border-bottom:1px solid #F0F0F0;position:relative}
+.item.on{background:#E6F2FB;border-left:3px solid var(--owa-tile);padding-left:11px}
+.item.unread .s{font-weight:600}.item.unread .sub{color:var(--owa-tile);font-weight:600}
+.item .s{font-size:15px;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .row{display:flex;justify-content:space-between;gap:8px}
+.item .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#333}
+.item .dt{color:#666;white-space:nowrap;font-size:12px}
+.item .pv{color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+.read{padding:18px 24px 14px;position:relative;font-size:14.5px;color:#222}
+.read .subj{font-size:20px;font-weight:300;margin-bottom:12px;color:#222}
+.ext{background:#FFF4CE;border:1px solid #F2D27A;color:#5C4400;font-size:13px;padding:8px 12px;border-radius:4px;margin-bottom:12px}
+.ext.int{background:#F3F2F1;border-color:#E1DFDD;color:#555}
+.sender{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.ava{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:15px;flex:0 0 40px}
+.sender .nm{font-size:15px;color:#222}
+.sender .ad{font-size:13px;color:#666}
+.sender .to{font-size:12.5px;color:#666;margin-top:2px}
+.sender .when{margin-left:auto;font-size:12.5px;color:#666;white-space:nowrap}
+.att{display:inline-flex;align-items:center;gap:10px;border:1px solid #D0D0D0;border-radius:4px;padding:8px 12px;margin:0 0 14px;font-size:13px;background:#FAFAFA}
+.att i{width:26px;height:32px;border-radius:3px;background:#7A7A7A;display:block}
+.msg p{margin-bottom:11px}
+.lk{color:#0563C1;text-decoration:underline;cursor:pointer}
+.btnmail{display:inline-block;background:#0078D4;color:#fff;padding:10px 18px;border-radius:2px;font-weight:600;cursor:pointer;margin:4px 0 10px}
+.sig{color:#666;font-size:13px;margin-top:6px;border-top:1px solid #EEE;padding-top:8px}
+.statusbar{position:absolute;left:0;bottom:0;background:#F1F3F4;border:1px solid #CCC;border-left:0;border-bottom:0;font-size:12px;color:#333;padding:3px 10px;max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .15s;font-family:Arial,sans-serif}
+.statusbar.on{opacity:1}
+.hint{font-size:12.5px;color:var(--mut);margin-top:8px}
 
-  .statusbar { display: grid; grid-template-columns: auto 1fr auto auto; gap: 12px; align-items: center; margin-bottom: 18px; }
-  .step { color: var(--slate-500); font-size: 12px; letter-spacing: 1.7px; text-transform: uppercase; font-weight: 800; }
-  .progress { height: 9px; background: rgba(148,163,184,.35); border-radius: 999px; overflow: hidden; }
-  .progress span { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--navy-700), var(--blue-600)); transition: width .28s ease; }
-  .timer, .score-chip {
-    white-space: nowrap; font-variant-numeric: tabular-nums;
-    background: #fff; color: var(--slate-700); border: 1px solid var(--slate-200);
-    border-radius: 999px; padding: 7px 11px; font-size: 12px; font-weight: 800;
-    box-shadow: var(--shadow-sm);
-  }
-  .score-chip strong { color: var(--navy-700); }
+/* ---------- Teams ---------- */
+.teams{background:#1F1F1F;border-radius:10px;overflow:hidden;color:#fff;border:1px solid #3A3A3A;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.tbar{height:44px;background:#2B2B2B;display:flex;align-items:center;gap:10px;padding:0 14px}
+.tbar .q{flex:1;max-width:520px;margin:0 auto;background:#3A3A3A;border-radius:6px;padding:6px 12px;font-size:13px;color:#9A9A9A}
+.tbody{display:grid;grid-template-columns:56px 250px 1fr;min-height:420px}
+.trail{background:#1A1A1A;display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:16px}
+.trail i{width:26px;height:26px;border-radius:7px;background:#3A3A3A}.trail i:first-child{background:#7B83EB}
+.tlist{background:#292929;padding:14px 10px;font-size:14px}
+.tlist .h{font-size:18px;font-weight:700;padding:0 6px 10px}
+.tlist div.c{padding:10px 8px;border-radius:6px;color:#C8C8C8}
+.tlist div.c.on{background:#3D3E66;color:#fff}
+.tlist div.c small{display:block;color:#AAA;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tchat{display:flex;flex-direction:column}
+.thead{height:56px;border-bottom:1px solid #3A3A3A;display:flex;align-items:center;gap:12px;padding:0 18px}
+.thead .nm{font-weight:700}
+.tag-ext{background:var(--gold);color:#1F1F1F;font-size:12px;font-weight:700;border-radius:4px;padding:1px 8px}
+.tban{background:#3B3420;color:#F5DFA0;font-size:13px;padding:9px 18px}
+.tmsgs{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.tm .who{font-size:12.5px;color:#9A9A9A;margin-bottom:4px}
+.tm .bub{background:#2E2E2E;border-radius:10px;padding:12px 14px;font-size:14.5px;line-height:1.45;max-width:560px}
+.tfile{display:flex;gap:12px;align-items:center;background:#1F1F1F;border:1px solid #444;border-radius:8px;padding:10px 12px;margin-top:10px}
+.tfile i{width:28px;height:34px;border-radius:4px;background:#8A8A8A;display:block}
+.tfile b{display:block;font-size:13.5px}.tfile small{color:#9A9A9A;font-size:12px}
+.tlk{color:#7FB2F0;text-decoration:underline;cursor:pointer}
 
-  .mission-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
-  .pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 999px; font-size: 11px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
-  .pill.email { background: var(--blue-100); color: var(--navy-700); }
-  .pill.teams { background: var(--purple-soft); color: var(--purple); }
-  .pill.mfa { background: var(--warn-soft); color: var(--warn); }
-  .pill.qr { background: #F1F5F9; color: var(--slate-700); }
-  .risk-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
-  .tag { font-size: 11.5px; color: var(--slate-600); background: #F8FAFC; border: 1px solid var(--slate-200); border-radius: 999px; padding: 4px 8px; }
-  .prompt { color: var(--slate-700); font-size: 15px; margin: 6px 0 14px; }
+/* ---------- celular ---------- */
+.phonewrap{display:flex;gap:28px;align-items:center;flex-wrap:wrap;justify-content:center;background:#E9EDF2;border-radius:10px;padding:24px}
+.phone{width:300px;border-radius:38px;background:#111;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.scr{border-radius:28px;overflow:hidden;background:#F2F2F7;min-height:520px;display:flex;flex-direction:column;position:relative}
+.sbar{display:flex;justify-content:space-between;padding:10px 22px 4px;font-size:13px;font-weight:600;color:#111}
+.notif{margin:10px;background:rgba(255,255,255,.92);border-radius:16px;padding:12px 14px;box-shadow:0 2px 8px rgba(0,0,0,.08);font-size:13.5px}
+.notif .app{font-size:11.5px;color:#666;text-transform:uppercase;letter-spacing:.5px;display:flex;justify-content:space-between}
+.notif b{display:block;margin:3px 0 2px}
+.auth{margin:16px;background:#fff;border-radius:16px;padding:18px;text-align:center}
+.auth .num{font-size:44px;font-weight:700;letter-spacing:4px;margin:10px 0;color:#111}
+.auth .meta{font-size:12.5px;color:#666;text-align:left;background:#F5F5F5;border-radius:10px;padding:10px;margin:10px 0}
+.auth .bb{display:flex;gap:8px}.auth .bb span{flex:1;padding:10px;border-radius:10px;font-weight:600;font-size:14px}
+.auth .no{background:#EEE}.auth .yes{background:#0078D4;color:#fff}
+.wa{background:#ECE5DD;flex:1;display:flex;flex-direction:column}
+.wah{background:#075E54;color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center}
+.wah .ava{width:34px;height:34px;flex-basis:34px;font-size:13px}
+.wah small{display:block;color:#CFE9E4;font-size:11.5px}
+.wab{padding:12px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.wam{background:#fff;border-radius:8px;padding:8px 10px;max-width:85%;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.wam small{display:block;text-align:right;color:#999;font-size:11px}
+.wasys{align-self:center;background:#FFF5C4;color:#6B5B00;font-size:12px;border-radius:8px;padding:5px 10px;text-align:center}
+.poster{width:320px;background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.1);text-align:center}
+.poster h4{color:var(--navy);font-size:18px;margin-bottom:8px}
+.poster p{font-size:13.5px;color:#444}
+.qr{width:150px;height:150px;margin:14px auto;display:block}
+.adhint{font-size:14px;color:var(--ink2);max-width:320px;display:none;background:#fff;border-radius:10px;padding:14px 16px;border-left:4px solid var(--bad)}
+.reveal .adhint{display:block}
 
-  .mock {
-    border: 1px solid var(--slate-200); border-radius: var(--radius-sm);
-    background: #fff; overflow: hidden; margin: 16px 0 18px; box-shadow: var(--shadow-sm);
-  }
-  .mock-top { padding: 12px 16px; color: #fff; background: var(--navy-900); font-size: 12px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .mock-top.teams { background: #4E3AA4; }
-  .mock-top.mfa { background: #734A05; }
-  .mock-top.qr { background: #334155; }
-  .fields { padding: 14px 18px; border-bottom: 1px solid var(--slate-200); font-size: 14px; }
-  .field-row { display: grid; grid-template-columns: 88px 1fr; gap: 10px; padding: 5px 0; }
-  .field-row .lbl { color: var(--slate-500); font-weight: 800; }
-  .field-row .val { color: var(--slate-900); word-break: break-word; }
-  .body { padding: 18px; color: var(--slate-800); font-size: 14.5px; }
-  .body p { margin-bottom: 12px; }
-  .fake-button {
-    display: inline-flex; align-items: center; justify-content: center;
-    background: var(--blue-600); color: #fff; border-radius: 8px;
-    padding: 10px 14px; font-weight: 800; font-size: 13px; margin-top: 4px;
-  }
-  .fake-link { color: var(--blue-600); text-decoration: underline; font-weight: 700; word-break: break-all; }
-  .sig { padding: 0 18px 16px; color: var(--slate-500); font-size: 12.5px; }
-  .teams-chat { padding: 16px; display: grid; gap: 12px; }
-  .bubble { max-width: 88%; padding: 12px 14px; border-radius: 14px; background: #F3F0FF; color: #201A44; border: 1px solid #DDD6FE; font-size: 14px; }
-  .bubble .sender { font-weight: 900; color: #4E3AA4; margin-bottom: 5px; }
-  .mfa-box { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; padding: 18px; }
-  .mfa-num { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; background: var(--warn-soft); color: var(--warn); font-size: 28px; font-weight: 900; border: 1px solid rgba(161,98,7,.25); }
-  .qr-wrap { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-  .fake-qr { width: 116px; height: 116px; border: 8px solid #fff; background:
-    linear-gradient(90deg, #111 10px, transparent 10px 18px, #111 18px 28px, transparent 28px 38px, #111 38px 48px, transparent 48px 58px, #111 58px 68px, transparent 68px 78px, #111 78px 88px, transparent 88px),
-    linear-gradient(#111 10px, transparent 10px 18px, #111 18px 28px, transparent 28px 38px, #111 38px 48px, transparent 48px 58px, #111 58px 68px, transparent 68px 78px, #111 78px 88px, transparent 88px);
-    background-color: #fff; box-shadow: inset 0 0 0 1px #111, var(--shadow-sm); image-rendering: pixelated;
-  }
+/* pistas */
+[data-clue]{position:relative;transition:box-shadow .2s,background .2s;border-radius:3px}
+.reveal [data-clue]{box-shadow:0 0 0 2px var(--bad);background:rgba(179,38,30,.08)}
+.reveal.okmsg [data-clue]{box-shadow:0 0 0 2px var(--good);background:rgba(16,124,65,.08)}
+.reveal [data-clue]::after{content:attr(data-clue);position:absolute;top:-11px;right:-11px;width:22px;height:22px;border-radius:50%;background:var(--bad);color:#fff;font:700 12px/22px "Segoe UI",Arial,sans-serif;text-align:center;z-index:2}
+.reveal.okmsg [data-clue]::after{background:var(--good)}
 
-  .choice-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
-  .choice {
-    min-height: 94px; background: #fff; border: 1.5px solid var(--slate-200); border-radius: 16px;
-    padding: 16px; text-align: left; display: flex; align-items: flex-start; gap: 12px;
-    box-shadow: var(--shadow-sm);
-  }
-  .choice:hover { border-color: rgba(31,56,100,.55); background: #F8FBFF; }
-  .choice[disabled] { opacity: .55; cursor: not-allowed; }
-  .choice .ic { width: 34px; height: 34px; border-radius: 12px; flex: 0 0 34px; display: grid; place-items: center; font-weight: 900; }
-  .choice.safe .ic { background: var(--success-soft); color: var(--success); }
-  .choice.report .ic { background: var(--danger-soft); color: var(--danger); }
-  .choice.verify .ic { background: var(--warn-soft); color: var(--warn); }
-  .choice .main { display: block; color: var(--slate-900); font-size: 15px; font-weight: 900; margin-bottom: 3px; }
-  .choice .sub { display: block; color: var(--slate-600); font-size: 12.5px; }
+/* escolhas */
+.chs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.ch{text-align:left;border:1.5px solid #D5DCE5;border-radius:14px;padding:14px 16px;background:#fff;display:flex;gap:12px;align-items:flex-start;min-height:88px}
+.ch:hover:not([disabled]){border-color:var(--navy);background:#F6F9FC}
+.ch[disabled]{opacity:.5;cursor:default}
+.ch.pick{opacity:1;border-color:var(--navy);box-shadow:0 0 0 2px var(--navy)}
+.ch .k{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;flex:0 0 34px}
+.ch.g .k{background:var(--good-s);color:var(--good)}.ch.r .k{background:var(--bad-s);color:var(--bad)}.ch.v .k{background:var(--warn-s);color:var(--warn)}
+.ch b{display:block;font-size:15px;color:var(--ink)}.ch small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
 
-  .feedback { margin-top: 18px; padding: 18px; border-radius: 16px; border: 1.5px solid; animation: appear .22s ease; }
-  @keyframes appear { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  .feedback.good { background: var(--success-soft); border-color: rgba(23,100,71,.48); }
-  .feedback.bad { background: var(--danger-soft); border-color: rgba(155,28,28,.48); }
-  .feedback h3 { font-size: 17px; margin-bottom: 8px; display: flex; align-items: center; gap: 9px; color: var(--slate-900); }
-  .feedback .badge { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 99px; color: #fff; font-weight: 900; }
-  .feedback.good .badge { background: var(--success); }
-  .feedback.bad .badge { background: var(--danger); }
-  .feedback p { color: var(--slate-700); font-size: 14px; margin-bottom: 12px; }
-  .signals { background: rgba(255,255,255,.72); border: 1px solid rgba(148,163,184,.35); border-radius: 12px; padding: 13px 14px; }
-  .signals .label { font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--slate-500); font-weight: 900; margin-bottom: 7px; }
-  .signals li { list-style: none; display: flex; gap: 8px; align-items: flex-start; font-size: 13.3px; color: var(--slate-700); padding: 3px 0; }
-  .signals li::before { content: "›"; color: var(--navy-700); font-weight: 900; }
-  .next-row { margin-top: 16px; display: flex; justify-content: flex-end; }
+.fb{margin-top:18px;border-radius:14px;padding:18px 20px;border:1.5px solid;animation:ap .25s ease}
+@keyframes ap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fb.good{background:var(--good-s);border-color:#8CC9A5}.fb.bad{background:var(--bad-s);border-color:#E8A49E}
+.fb h3{font-size:18px;margin-bottom:6px;color:var(--ink)}
+.fb p{font-size:14.5px;color:#333;margin-bottom:10px}
+.clues{list-style:none;display:grid;gap:6px;margin:6px 0 4px}
+.clues li{display:flex;gap:10px;font-size:14px;color:#333}
+.clues li b{flex:0 0 22px;height:22px;border-radius:50%;color:#fff;font-size:12px;display:grid;place-items:center}
+.fb.good .clues li b{background:var(--good)}.fb.bad .clues li b,.clues.bad li b{background:var(--bad)}
+.letter{display:inline-block;background:var(--navy);color:#fff;font-weight:800;border-radius:6px;padding:1px 8px;margin-right:6px}
+.next{display:flex;justify-content:flex-end;margin-top:12px}
 
-  .result-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0; }
-  .score-card { background: #fff; border: 1px solid var(--slate-200); border-radius: 16px; padding: 18px; box-shadow: var(--shadow-sm); }
-  .score-card .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.6px; color: var(--slate-500); font-weight: 900; margin-bottom: 8px; }
-  .score-card .value { font-size: 34px; line-height: 1; color: var(--navy-700); font-weight: 900; }
-  .score-card .sub { color: var(--slate-600); font-size: 12.5px; margin-top: 6px; }
-  .score-card.primary { background: linear-gradient(135deg, var(--navy-800), var(--blue-600)); border-color: transparent; color: #fff; }
-  .score-card.primary .label, .score-card.primary .sub { color: rgba(255,255,255,.80); }
-  .score-card.primary .value { color: #fff; }
+/* resultado */
+.rg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.rc{border:1px solid var(--line);border-radius:14px;padding:16px}
+.rc .k{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut)}
+.rc .v{font-size:32px;font-weight:800;color:var(--navy);line-height:1.1;margin-top:6px}
+.rc .d{font-size:12.5px;color:var(--mut);margin-top:4px}
+.rc.p{background:linear-gradient(135deg,var(--navy),var(--navy2));border:0;color:#fff}.rc.p .k,.rc.p .d{color:#BCCADB}.rc.p .v{color:var(--gold)}
+.rev{display:grid;gap:8px;margin-top:12px}
+.ri{display:flex;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-items:center}
+.ri .t{font-weight:700;font-size:14px}.ri .m{font-size:12.5px;color:var(--mut)}
+.bd{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;border-radius:99px;padding:5px 9px;white-space:nowrap}
+.bd.g{background:var(--good-s);color:var(--good)}.bd.r{background:var(--bad-s);color:var(--bad)}
+.etir{margin-top:20px;background:var(--navy);color:#fff;border-radius:14px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.etir b{font-size:22px;color:var(--gold)}.etir span{font-size:13.5px;color:#BCCADB;max-width:520px}
 
-  .protocol { margin-top: 18px; padding: 20px; border-radius: 18px; background: var(--blue-100); border-left: 6px solid var(--navy-700); }
-  .protocol h3 { color: var(--navy-800); font-size: 20px; margin-bottom: 8px; }
-  .protocol-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
-  .protocol-step { background: #fff; border: 1px solid var(--slate-200); border-radius: 14px; padding: 14px; }
-  .protocol-step .letter { font-size: 28px; font-weight: 900; color: var(--navy-700); line-height: 1; }
-  .protocol-step .word { font-size: 12px; color: var(--navy-700); letter-spacing: 1.6px; text-transform: uppercase; font-weight: 900; margin: 7px 0 6px; }
-  .protocol-step .desc { color: var(--slate-600); font-size: 12.5px; }
+.foot{position:fixed;left:0;right:0;bottom:0;background:rgba(243,245,248,.94);border-top:1px solid var(--line);backdrop-filter:blur(6px);padding:10px 16px;text-align:center;font-size:12.5px;color:var(--navy);z-index:5}
 
-  .review { margin-top: 18px; display: grid; gap: 10px; }
-  .review-item { background: #fff; border: 1px solid var(--slate-200); border-radius: 14px; padding: 14px 15px; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
-  .review-title { color: var(--slate-900); font-weight: 900; font-size: 14px; }
-  .review-meta { color: var(--slate-600); font-size: 12.5px; margin-top: 4px; }
-  .review-badge { border-radius: 999px; padding: 6px 9px; font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; }
-  .review-badge.good { background: var(--success-soft); color: var(--success); }
-  .review-badge.bad { background: var(--danger-soft); color: var(--danger); }
-
-  .bottom { position: sticky; bottom: 0; z-index: 10; background: rgba(234,240,247,.88); border-top: 1px solid rgba(148,163,184,.42); backdrop-filter: blur(8px); padding: 12px 16px; text-align: center; color: var(--navy-700); font-size: 12.5px; }
-  .hidden { display: none !important; }
-
-  @media (max-width: 840px) {
-    main { padding: 18px 12px 86px; }
-    .panel { padding: 22px; border-radius: 16px; }
-    .grid-hero { grid-template-columns: 1fr; }
-    .statusbar { grid-template-columns: 1fr auto; }
-    .statusbar .progress { grid-column: 1 / -1; order: 4; }
-    .choice-row { grid-template-columns: 1fr; }
-    .result-grid { grid-template-columns: repeat(2, 1fr); }
-    .protocol-grid { grid-template-columns: repeat(2, 1fr); }
-    .mission-head { display: block; }
-    .risk-tags { margin-bottom: 8px; }
-  }
-  @media (max-width: 520px) {
-    .topbar { padding: 12px 14px; }
-    .brand-title { white-space: normal; letter-spacing: 1.3px; }
-    .topbar-right { display: none; }
-    h1 { font-size: 30px; }
-    .lead { font-size: 15.5px; }
-    .field-row { grid-template-columns: 1fr; gap: 2px; }
-    .choice { min-height: 78px; padding: 14px; }
-    .result-grid, .protocol-grid { grid-template-columns: 1fr; }
-    .review-item { grid-template-columns: 1fr; }
-  }
-  @media print {
-    .topbar, .bottom, .btn-row, .btn-primary, .btn-secondary { display: none !important; }
-    body { background: #fff; }
-    main { padding: 0; }
-    .panel { box-shadow: none; border: 2px solid var(--navy-700); }
-  }
+@media (max-width:980px){
+  .owabody{grid-template-columns:1fr}.fold{display:none}.list{border-right:0;border-bottom:1px solid var(--line)}
+  .list .item:not(.on){display:none}
+  .tbody{grid-template-columns:1fr}.trail,.tlist{display:none}
+  .hero{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .panel{padding:20px}
+  .chs{grid-template-columns:1fr}
+  .status{grid-template-columns:1fr auto auto}.status .prog{grid-column:1/-1;order:4}
+  .pausa{grid-template-columns:repeat(5,1fr);gap:6px}.pausa small{display:none}
+  .rg{grid-template-columns:repeat(2,1fr)}
+  .cmd .srch{width:auto;flex:1}.cmd .new{display:none}
+  .owabar .ic:not(:last-of-type){display:none}
+  .read{padding:14px}
+  .browser .url{font-size:12px}
+}
+@media print{.top,.foot,.btns,.next{display:none!important}body{background:#fff}.panel{box-shadow:none}}
 </style>
 </head>
 <body>
-<div class="shell">
-  <header class="topbar">
-    <div class="brand">
-      <div class="crest" aria-hidden="true">PR</div>
-      <div>
-        <div class="brand-title">Missão Antiphishing</div>
-        <div class="brand-sub">Treinamento rápido · DITEC/SA · Presidência da República</div>
+<header class="top">
+  <div class="b"><div class="crest" aria-hidden="true">PR</div><div><div class="t1">Missão Antiphishing</div><div class="t2">Treinamento prático · Presidência da República</div></div></div>
+  <div class="r">E-mail · Teams · Celular · QR code</div>
+</header>
+<div class="flag" aria-hidden="true"><i></i><i></i></div>
+
+<main>
+<!-- INÍCIO -->
+<section id="home" class="panel">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Complemento da palestra “A Segurança Cibernética e Você”</span>
+      <h1>Você reconhece um golpe na sua própria caixa de entrada?</h1>
+      <p class="lead">Dez situações parecidas com o que chega ao correio, ao Teams e ao celular dos servidores. Algumas são golpes, outras são mensagens legítimas. Para cada uma, escolha o que faria.</p>
+      <div class="pausa" aria-label="Método PAUSA">
+        <div><b>P</b><span>Pare</span><small>Pressa é sinal de alerta.</small></div>
+        <div><b>A</b><span>Autentique</span><small>Por um canal que você já tinha.</small></div>
+        <div><b>U</b><span>Use</span><small>Duas etapas e gerenciador.</small></div>
+        <div><b>S</b><span>Só compartilhe</span><small>O necessário e autorizado.</small></div>
+        <div><b>A</b><span>Avise</span><small>Mesmo se já clicou.</small></div>
       </div>
+      <p class="note">Todas as mensagens são simulações com nomes, endereços e números fictícios. Nenhuma resposta é enviada ou guardada: o resultado existe só nesta aba do navegador.</p>
+      <div class="btns"><button class="bp" onclick="start()">Começar <span aria-hidden="true">→</span></button></div>
     </div>
-    <div class="topbar-right">Exchange · Outlook · Teams · MFA · Autoridades</div>
-  </header>
-
-  <main>
-    <div class="container">
-      <section id="welcome" class="panel">
-        <div class="grid-hero">
-          <div>
-            <span class="ribbon">Módulo Reconhecer + Agir</span>
-            <h1>Será que você consegue mesmo identificar um phishing?</h1>
-            <h2>Antes de clicar, responder ou aprovar: pare e pense alguns segundos.</h2>
-            <div class="callout">
-              <strong>Objetivo:</strong> treinar a decisão correta, não apenas “acertar phishing”. Em alguns casos, a atitude segura é reportar; em outros, é validar por canal independente antes de agir.
-            </div>
-            <p class="small">
-              Treinamento local. Nenhum dado é enviado, armazenado em servidor ou coletado. O resultado fica apenas nesta sessão do navegador.
-            </p>
-            <div class="btn-row">
-              <button class="btn-secondary" onclick="showBriefing()">Ver protocolo de 30 segundos</button>
-              <button class="btn-primary" onclick="startQuiz()">Iniciar missão <span aria-hidden="true">→</span></button>
-            </div>
-          </div>
-          <div class="side-stack">
-            <div class="mini-card"><div class="k">Duração</div><div class="v">5 a 7 min</div><div class="d">8 cenários com feedback imediato.</div></div>
-            <div class="mini-card"><div class="k">Canal para reportar incidentes</div><div class="v"><code>etir@presidencia.gov.br</code></div><div class="d">Use também o botão Reportar no Outlook ou no Teams, quando disponível.</div></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="briefing" class="panel hidden">
-        <span class="ribbon">Protocolo operacional</span>
-        <h1>O método PVR em 30 segundos</h1>
-        <p class="lead">A regra para ambiente institucional com autoridades e urgências é simples: pressão não elimina verificação.</p>
-        <div class="protocol">
-          <h3>PVR — Pare, Verifique, Reporte</h3>
-          <div class="protocol-grid">
-            <div class="protocol-step"><div class="letter">P</div><div class="word">Pare</div><div class="desc">Não clique, não baixe, não aprove MFA e não execute pedido urgente sob pressão.</div></div>
-            <div class="protocol-step"><div class="letter">V</div><div class="word">Verifique</div><div class="desc">Confira domínio, remetente, canal, contexto, anexo, link e necessidade real.</div></div>
-            <div class="protocol-step"><div class="letter">R</div><div class="word">Reporte</div><div class="desc">Use o botão Reportar no Outlook/Teams quando habilitado e acione a ETIR/PR.</div></div>
-            <div class="protocol-step"><div class="letter">P</div><div class="word">Preserve</div><div class="desc">Não apague a mensagem; preserve evidência, horário, prints e ações realizadas.</div></div>
-          </div>
-        </div>
-        <div class="btn-row">
-          <button class="btn-primary" onclick="startQuiz()">Começar exercício</button>
-          <button class="btn-secondary" onclick="backHome()">Voltar</button>
-        </div>
-      </section>
-
-      <section id="quiz" class="hidden">
-        <div class="statusbar" aria-label="Progresso do exercício">
-          <div class="step" id="stepLabel">Questão 1 de 8</div>
-          <div class="progress"><span id="progressBar"></span></div>
-          <div class="score-chip">Pontos: <strong id="scoreNow">0</strong></div>
-          <div class="timer" id="timer">00:00</div>
-        </div>
-
-        <div class="panel">
-          <div class="mission-head">
-            <div>
-              <span class="pill email" id="channelPill">E-mail</span>
-              <h1 id="scenarioTitle" style="font-size:clamp(24px,3vw,34px);margin-top:12px;margin-bottom:6px;">Cenário</h1>
-              <p class="prompt" id="scenarioPrompt">Qual é a atitude correta?</p>
-            </div>
-            <div class="risk-tags" id="riskTags"></div>
-          </div>
-
-          <div id="mockContainer"></div>
-
-          <div class="choice-row" id="choiceRow" aria-label="Alternativas">
-            <button class="choice safe" onclick="answer('safe')"><span class="ic">✓</span><span><span class="main">Seguir com cautela</span><span class="sub">A mensagem é coerente; não há ação sensível.</span></span></button>
-            <button class="choice report" onclick="answer('report')"><span class="ic">!</span><span><span class="main">Reportar como suspeita</span><span class="sub">Não clicar, não baixar e acionar o canal correto.</span></span></button>
-            <button class="choice verify" onclick="answer('verify')"><span class="ic">?</span><span><span class="main">Validar por outro canal</span><span class="sub">Não executar o pedido até confirmar a origem.</span></span></button>
-          </div>
-
-          <div id="feedback" class="hidden"></div>
-        </div>
-      </section>
-
-      <section id="result" class="panel hidden">
-        <span class="ribbon">Resultado da missão</span>
-        <h1 id="resultTitle">Missão concluída.</h1>
-        <p class="lead" id="resultLead">Seu desempenho está abaixo.</p>
-        <div class="result-grid">
-          <div class="score-card primary"><div class="label">Faixa</div><div class="value" id="grade">—</div><div class="sub" id="gradeDesc">—</div></div>
-          <div class="score-card"><div class="label">Pontuação</div><div class="value" id="finalScore">0</div><div class="sub" id="scoreDetail">0 de 800</div></div>
-          <div class="score-card"><div class="label">Acertos</div><div class="value" id="finalCorrect">0/8</div><div class="sub" id="percentCorrect">0%</div></div>
-          <div class="score-card"><div class="label">Tempo</div><div class="value" id="finalTime">00:00</div><div class="sub">Tempo total.</div></div>
-        </div>
-
-        <div class="protocol">
-          <h3>Resumo para levar para a rotina</h3>
-          <p class="small" style="color:var(--slate-700);font-size:14px;">No contexto da PR, os ataques mais perigosos são os que parecem urgentes, hierárquicos e plausíveis. A atitude segura é reduzir a velocidade da decisão.</p>
-          <div class="protocol-grid">
-            <div class="protocol-step"><div class="letter">1</div><div class="word">Domínio</div><div class="desc">Confirme se o domínio é institucional e se não há imitação visual.</div></div>
-            <div class="protocol-step"><div class="letter">2</div><div class="word">Autoridade</div><div class="desc">Pedido atribuído a autoridade exige validação independente.</div></div>
-            <div class="protocol-step"><div class="letter">3</div><div class="word">Credencial</div><div class="desc">Nunca digite senha em link recebido por e-mail ou Teams.</div></div>
-            <div class="protocol-step"><div class="letter">4</div><div class="word">MFA</div><div class="desc">Não aprove solicitação de login que você não iniciou.</div></div>
-          </div>
-        </div>
-
-        <h2 style="font-size:20px;color:var(--navy-800);margin-top:24px;">Revisão rápida</h2>
-        <div class="review" id="reviewList"></div>
-
-        <div class="btn-row">
-          <button class="btn-primary" onclick="window.print()">Imprimir ou salvar como PDF</button>
-          <button class="btn-secondary" onclick="restart()">Refazer missão</button>
-        </div>
-      </section>
+    <div class="side">
+      <div class="mini"><div class="k">Duração</div><div class="v">5 a 8 minutos</div><div class="d">10 situações, com explicação depois de cada resposta.</div></div>
+      <div class="mini"><div class="k">Dica de uso</div><div class="v">Passe o mouse nos links</div><div class="d">Como no navegador, o endereço real aparece no canto inferior. No celular, toque no link.</div></div>
+      <div class="mini"><div class="k">Para reportar de verdade</div><div class="v">etir@presidencia.gov.br</div><div class="d">Ou o botão de reporte do Outlook, quando disponível.</div></div>
     </div>
-  </main>
+  </div>
+</section>
 
-  <footer class="bottom">
-    Suspeita imediata: use <strong>Reportar</strong> no Outlook/Teams quando habilitado e acione <strong>etir@presidencia.gov.br</strong> · DITEC/SA · Presidência da República
-  </footer>
-</div>
+<!-- QUIZ -->
+<section id="quiz" class="hidden">
+  <div class="status">
+    <div class="step" id="step">Situação 1 de 10</div>
+    <div class="prog"><span id="bar"></span></div>
+    <div class="chip">Acertos: <b id="hits">0</b></div>
+    <div class="chip" id="clock">00:00</div>
+  </div>
+  <div class="panel">
+    <div class="qhead">
+      <div><span class="canal" id="canal">E-mail</span><h2 id="qt">Título</h2><p id="qp">O que você faz?</p></div>
+      <span class="sim">SIMULAÇÃO</span>
+    </div>
+    <div id="mock"></div>
+    <div class="chs" role="group" aria-label="O que você faz?">
+      <button class="ch g" data-a="ok" onclick="answer('ok')"><span class="k">1</span><span><b>É legítima</b><small>Sigo pelo caminho de sempre, sem digitar senha em link.</small></span></button>
+      <button class="ch r" data-a="rep" onclick="answer('rep')"><span class="k">2</span><span><b>É golpe: reporto</b><small>Não clico, não abro, não aprovo e aviso a ETIR.</small></span></button>
+      <button class="ch v" data-a="ver" onclick="answer('ver')"><span class="k">3</span><span><b>Confirmo antes</b><small>Não faço nada até confirmar por um contato que eu já tinha.</small></span></button>
+    </div>
+    <div id="fb" class="hidden" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- RESULTADO -->
+<section id="res" class="panel hidden">
+  <span class="eyebrow">Resultado</span>
+  <h1 id="rt">Missão concluída</h1>
+  <p class="lead" id="rl"></p>
+  <div class="rg">
+    <div class="rc p"><div class="k">Nível</div><div class="v" id="rgrade">–</div><div class="d" id="rgd"></div></div>
+    <div class="rc"><div class="k">Acertos</div><div class="v" id="rhit">0/10</div><div class="d" id="rpct"></div></div>
+    <div class="rc"><div class="k">Golpes barrados</div><div class="v" id="rblock">0</div><div class="d">entre os golpes da missão</div></div>
+    <div class="rc"><div class="k">Tempo</div><div class="v" id="rtime">00:00</div><div class="d">tempo total</div></div>
+  </div>
+  <h2 style="font-size:20px;color:var(--navy)">Revisão</h2>
+  <div class="rev" id="rev"></div>
+  <div class="pausa" aria-label="Método PAUSA">
+    <div><b>P</b><span>Pare</span><small>Pressa, sigilo ou pedido de senha pedem pausa.</small></div>
+    <div><b>A</b><span>Autentique</span><small>Ramal, favorito, contato salvo. Nunca o da mensagem.</small></div>
+    <div><b>U</b><span>Use</span><small>Aprove só o login que você iniciou.</small></div>
+    <div><b>S</b><span>Só compartilhe</span><small>Destinatário, canal e anexo conferidos.</small></div>
+    <div><b>A</b><span>Avise</span><small>Cedo, mesmo sem certeza.</small></div>
+  </div>
+  <div class="etir"><b>etir@presidencia.gov.br</b><span>Recebeu algo parecido de verdade? Não encaminhe para colegas. Use o botão de reporte do Outlook, quando disponível, ou escreva para a ETIR contando quando chegou e o que você fez.</span></div>
+  <div class="btns"><button class="bp" onclick="start()">Fazer de novo</button><button class="bs" onclick="window.print()">Imprimir ou salvar em PDF</button></div>
+</section>
+</main>
+
+<footer class="foot">Simulação educativa · Golpe de verdade: botão de reporte do Outlook ou <b>etir@presidencia.gov.br</b></footer>
 
 <script>
-const CHOICES = {
-  safe: "Seguir com cautela",
-  report: "Reportar como suspeita",
-  verify: "Validar por outro canal"
-};
+"use strict";
+const LABEL={ok:"É legítima",rep:"É golpe: reporto",ver:"Confirmo antes"};
+const DOM="presidencia.gov.br";
 
-const EXERCISES = [
-  {
-    channel: "email",
-    title: "Exchange: aviso de quarentena",
-    prompt: "Qual é a atitude correta diante deste aviso?",
-    truth: "safe",
-    tags: ["Exchange", "Quarentena", "Sem credencial"],
-    mock: {
-      type: "email",
-      top: "Outlook — mensagem recebida há 22 minutos",
-      from: "Segurança do Correio <quarentena@presidencia.gov.br>",
-      to: "você",
-      subject: "Resumo diário de mensagens em quarentena",
-      body: [
-        "Prezado(a) servidor(a),",
-        "Uma ou mais mensagens foram retidas por política antispam. A consulta deve ser feita pelo botão Reportar/Quarentena do Outlook ou pelo portal institucional já conhecido.",
-        "Esta mensagem não solicita senha, código de MFA ou instalação de aplicativo."
-      ],
-      button: null,
-      sig: "DITEC/CGINT — Segurança do Correio Institucional"
-    },
-    why: "É uma comunicação institucional de baixo risco: domínio presidencia.gov.br, conteúdo informativo e ausência de pedido de senha, anexo ou clique obrigatório. A ação correta é seguir com cautela pelos canais já conhecidos.",
-    signals: [
-      "Remetente e domínio institucionais.",
-      "Não solicita credenciais, códigos de MFA ou instalação de aplicativo.",
-      "Orienta usar recurso conhecido do Outlook/portal institucional, não link obscuro.",
-      "Não usa ameaça de bloqueio imediato."
-    ]
-  },
-  {
-    channel: "email",
-    title: "Exchange: caixa postal será desativada",
-    prompt: "Qual é a atitude correta?",
-    truth: "report",
-    tags: ["Domínio externo", "Credencial", "Urgência"],
-    mock: {
-      type: "email",
-      top: "Outlook — mensagem recebida há 4 minutos",
-      from: "Microsoft Exchange Security <noreply@office365-validacao.com>",
-      to: "você",
-      subject: "Ação obrigatória: sua caixa postal será suspensa hoje",
-      body: [
-        "Prezado usuário,",
-        "Sua conta Exchange excedeu a política de armazenamento. Para evitar a desativação ainda hoje, confirme sua identidade no portal abaixo.",
-        "Falha na confirmação implicará bloqueio automático dos serviços Outlook, Teams e OneDrive."
-      ],
-      button: "Confirmar conta agora",
-      sig: "Microsoft Security Team"
-    },
-    why: "É phishing. O domínio office365-validacao.com tenta parecer Microsoft/Exchange, mas não é institucional nem domínio oficial esperado. O objetivo provável é roubo de credenciais.",
-    signals: [
-      "Domínio externo com aparência de marca conhecida.",
-      "Ameaça de suspensão imediata para induzir clique apressado.",
-      "Saudação genérica, sem identificação institucional.",
-      "Pedido de confirmação de identidade por link recebido no e-mail."
-    ]
-  },
-  {
-    channel: "teams",
-    title: "Teams: pedido urgente atribuído a autoridade",
-    prompt: "O que fazer antes de executar o pedido?",
-    truth: "verify",
-    tags: ["Autoridade", "Teams", "Fraude do CEO"],
-    mock: {
-      type: "teams",
-      top: "Microsoft Teams — chat direto",
-      messages: [
-        { sender: "Assessoria Especial", text: "Walter, demanda urgente do gabinete. Preciso que você libere acesso externo para um consultor antes da reunião das 15h." },
-        { sender: "Assessoria Especial", text: "Não dá tempo de abrir chamado. Use este link e confirme com sua senha: acesso-pr-gabinete.verificacao.org" }
-      ]
-    },
-    why: "É um caso típico em que a atitude mais segura é validar por canal independente antes de agir. A mensagem usa autoridade e urgência para tentar contornar processo formal de acesso.",
-    signals: [
-      "Pedido sensível: liberação de acesso externo.",
-      "Tentativa de burlar chamado, aprovação e fluxo formal.",
-      "Link externo que solicita senha.",
-      "Uso de urgência e hierarquia como pressão psicológica."
-    ]
-  },
-  {
-    channel: "mfa",
-    title: "MFA: aprovação que você não iniciou",
-    prompt: "Qual é a atitude correta?",
-    truth: "report",
-    tags: ["MFA fatigue", "Conta", "Acesso indevido"],
-    mock: {
-      type: "mfa",
-      top: "Aplicativo autenticador — notificação de entrada",
-      number: "42",
-      title: "Aprovar entrada?",
-      body: "Solicitação de login para Outlook Web Access. Local aproximado: fora do seu padrão habitual. Você não iniciou esse acesso.",
-      detail: "O atacante pode insistir até que a vítima aprove por cansaço ou distração."
-    },
-    why: "É uma tentativa de abuso de MFA. Se você não iniciou o login, não aprove a notificação. Reporte imediatamente e troque a senha se houver qualquer suspeita de comprometimento.",
-    signals: [
-      "Solicitação de MFA não iniciada pelo usuário.",
-      "Tentativa de aprovação por distração ou fadiga.",
-      "Indício de senha já conhecida ou testada por terceiro.",
-      "Risco de tomada de conta institucional."
-    ]
-  },
-  {
-    channel: "email",
-    title: "Gabinete: reunião extraordinária com anexo protegido",
-    prompt: "Qual é a atitude correta?",
-    truth: "report",
-    tags: ["Anexo", "Senha", "Autoridade"],
-    mock: {
-      type: "email",
-      top: "Outlook — mensagem recebida há 7 minutos",
-      from: "Gabinete da Casa Civil <gabinete.civil@gov-br-presidencia.org>",
-      to: "você",
-      subject: "Convocação urgente — reunião extraordinária reservada",
-      body: [
-        "Prezado(a),",
-        "Por determinação superior, confirme presença imediata. A pauta está em anexo protegido por senha. Por sigilo, a senha será enviada separadamente por mensagem.",
-        "Confirme presença no link abaixo até 14h40."
-      ],
-      button: "Confirmar presença",
-      sig: "Gabinete · Casa Civil"
-    },
-    why: "É phishing. O domínio gov-br-presidencia.org é impostor. Anexo protegido por senha é técnica comum para dificultar varredura por antimalware.",
-    signals: [
-      "Domínio externo com imitação visual de gov.br/presidencia.",
-      "Apelo à autoridade e urgência extrema.",
-      "Anexo protegido por senha enviada em outro canal.",
-      "Ausência de identificação personalizada e contexto verificável."
-    ]
-  },
-  {
-    channel: "qr",
-    title: "QR code: novo aplicativo de ponto/acesso",
-    prompt: "Qual é a atitude correta?",
-    truth: "report",
-    tags: ["QRishing", "Instalação", "Credencial"],
-    mock: {
-      type: "qr",
-      top: "Comunicado visual / e-mail com imagem",
-      heading: "Atualização obrigatória do app de acesso",
-      body: "Escaneie o QR code para instalar a nova versão do aplicativo institucional e evitar bloqueio de acesso amanhã.",
-      link: "https://pr-acesso-app.com/instalar",
-      note: "O QR code esconde o destino real e desloca o ataque para o celular do usuário."
-    },
-    why: "É QR phishing. QR codes não devem ser usados para instalação obrigatória de aplicativo institucional sem comunicação formal, portal conhecido e validação pela DITEC.",
-    signals: [
-      "QR code oculta o destino antes do clique.",
-      "Domínio externo e genérico.",
-      "Promessa de app institucional sem canal oficial.",
-      "Ameaça de bloqueio no dia seguinte."
-    ]
-  },
-  {
-    channel: "email",
-    title: "Comunicado DITEC: manutenção programada",
-    prompt: "Qual é a atitude correta?",
-    truth: "safe",
-    tags: ["Institucional", "Sem ação sensível", "Manutenção"],
-    mock: {
-      type: "email",
-      top: "Outlook — mensagem recebida há 1 hora",
-      from: "DITEC — Suporte <suporte@presidencia.gov.br>",
-      to: "você",
-      subject: "Manutenção programada do serviço VPN — 12/05, 22h às 23h",
-      body: [
-        "Prezado(a) servidor(a),",
-        "Informamos que haverá manutenção programada do serviço de VPN no dia 12/05, entre 22h e 23h, com possibilidade de breve indisponibilidade.",
-        "Não é necessária nenhuma ação da sua parte. Em caso de dúvida, consulte o portal institucional ou abra chamado pelos canais oficiais."
-      ],
-      button: null,
-      sig: "DITEC/CGINT — Coordenação-Geral de Infraestrutura Tecnológica"
-    },
-    why: "É legítima e informativa. O remetente é institucional, não há link sensível, senha, anexo ou urgência para executar ação. A postura correta é apenas seguir com cautela.",
-    signals: [
-      "Domínio institucional presidencia.gov.br.",
-      "Não solicita senha, token, MFA ou download.",
-      "Orienta usar canais oficiais em caso de dúvida.",
-      "Conteúdo compatível com manutenção planejada."
-    ]
-  },
-  {
-    channel: "teams",
-    title: "Teams: arquivo de pauta recebido de usuário externo",
-    prompt: "Qual é a atitude correta?",
-    truth: "report",
-    tags: ["Usuário externo", "Anexo", "Teams"],
-    mock: {
-      type: "teams",
-      top: "Microsoft Teams — mensagem de usuário externo",
-      messages: [
-        { sender: "Marcos Silva (externo)", text: "Boa tarde. Fui orientado a enviar a pauta da reunião do ministro por aqui porque o e-mail não passou." },
-        { sender: "Marcos Silva (externo)", text: "Arquivo: Pauta_Reuniao_Reservada.html.zip — por favor, abrir ainda antes das 17h." }
-      ]
-    },
-    why: "É uma mensagem suspeita em canal colaborativo. Arquivo compactado/HTML, usuário externo e pressão de tempo são indicadores fortes. A atitude segura é reportar no Teams, não abrir o arquivo e acionar a ETIR/PR.",
-    signals: [
-      "Usuário externo usando Teams como alternativa ao e-mail bloqueado.",
-      "Arquivo compactado com HTML, padrão comum em campanhas de phishing/malware.",
-      "Uso de pauta reservada e autoridade como isca.",
-      "Pressão para abrir antes de horário específico."
-    ]
-  }
+/* ---------- construtores de telas ---------- */
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function owa(o){
+  const items=o.list.map((it,i)=>`<div class="item${i===0?" on":""}${it.u?" unread":""}"><div class="s">${esc(it.f)}</div><div class="row"><div class="sub">${esc(it.s)}</div><div class="dt">${esc(it.d)}</div></div><div class="pv">${esc(it.p)}</div></div>`).join("");
+  return `<div class="owa" id="frame">
+  <div class="browser"><div class="dots"><i></i><i></i><i></i></div><div class="url"><b>correio.${DOM}</b>/owa/#path=/mail</div></div>
+  <div class="owabar"><div class="waffle"><i>${"<b></b>".repeat(9)}</i></div><div class="app">Email</div><div class="sp"></div><div class="ic">🔔</div><div class="ic">⚙</div><div class="ic">?</div><div class="av">👤</div></div>
+  <div class="cmd"><div class="srch">Pesquisar Email e Pessoas <span>⌕</span></div><div class="new">Novo ⌄</div><div>···</div></div>
+  <div class="owabody">
+    <div class="fold"><div class="h">⌃ Favoritos</div><div class="sel">Caixa de Entrada <span class="n">${o.n||3}</span></div><div>Itens Enviados</div><div>Rascunhos</div><div class="h">⌃ Servidor(a)</div><div>Itens Excluídos</div><div>Anotações</div><div>Lixo Eletrônico</div></div>
+    <div class="list"><div class="lh">Caixa de Entrada <span>Filtro ⌄</span></div>${items}</div>
+    <div class="read">
+      <div class="subj">${o.subj}</div>
+      ${o.ext?`<div class="ext" ${o.extClue?`data-clue="${o.extClue}"`:""}>Atenção: E-mail externo. Não clique em links ou abra anexos, a menos que reconheça o remetente e saiba que o conteúdo é seguro.</div>`:""}
+      <div class="sender"><div class="ava" style="background:${o.color||"#5C2D91"}">${esc(o.ini)}</div><div><div class="nm">${o.from}</div><div class="ad">${o.addr}</div><div class="to">Para: você</div></div><div class="when">${esc(o.when)}</div></div>
+      ${o.att||""}
+      <div class="msg">${o.body}</div>
+      ${o.sig?`<div class="sig">${o.sig}</div>`:""}
+      <div class="statusbar" id="sb"></div>
+    </div>
+  </div></div>
+  <p class="hint">Passe o mouse ou toque nos links para ver o endereço real.</p>`;
+}
+function link(text,url,clue,btn){return `<span class="${btn?"btnmail":"lk"}" tabindex="0" data-href="${esc(url)}" ${clue?`data-clue="${clue}"`:""}>${text}</span>`}
+
+function teams(o){
+  const chats=o.chats.map((c,i)=>`<div class="c${i===0?" on":""}">${esc(c[0])}<small>${esc(c[1])}</small></div>`).join("");
+  const msgs=o.msgs.map(m=>`<div class="tm"><div class="who">${esc(m.w)}</div><div class="bub">${m.t}${m.file?`<div class="tfile" ${m.fileClue?`data-clue="${m.fileClue}"`:""}><i></i><div><b>${esc(m.file)}</b><small>${esc(m.fsub||"")}</small></div></div>`:""}</div></div>`).join("");
+  return `<div class="teams" id="frame"><div class="tbar"><div class="dots"><i></i><i></i><i></i></div><div class="q">Pesquisar</div></div>
+  <div class="tbody"><div class="trail"><i></i><i></i><i></i><i></i></div><div class="tlist"><div class="h">Chat</div>${chats}</div>
+  <div class="tchat"><div class="thead"><div class="ava" style="background:${o.color}">${esc(o.ini)}</div><span class="nm">${esc(o.name)}</span>${o.ext?`<span class="tag-ext" data-clue="${o.ext}">Externo</span>`:""}</div>
+  ${o.ext?`<div class="tban">Esta pessoa é de fora da sua organização.</div>`:""}
+  <div class="tmsgs">${msgs}</div></div></div></div>
+  <div class="statusbar" id="sb" style="position:static;opacity:1;display:none"></div>`;
+}
+
+function phone(inner,side){return `<div class="phonewrap" id="frame"><div class="phone"><div class="scr"><div class="sbar"><span>9:41</span><span>●●● 5G ▮</span></div>${inner}</div></div>${side?`<div class="adhint">${side}</div>`:""}</div>`}
+
+function qrSvg(){
+  // padrão decorativo: NÃO é um QR code funcional
+  let s='<svg class="qr" viewBox="0 0 29 29" aria-label="QR code ilustrativo, não funcional" shape-rendering="crispEdges"><rect width="29" height="29" fill="#fff"/>';
+  const f=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#111"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#111"/>`;
+  s+=f(1,1)+f(21,1)+f(1,21);
+  let seed=7;const r=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+  for(let y=1;y<28;y++)for(let x=1;x<28;x++){if((x<9&&y<9)||(x>19&&y<9)||(x<9&&y>19))continue;if(r()>.55)s+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#111"/>`}
+  return s+"</svg>";
+}
+
+/* ---------- cenários ---------- */
+const base=[
+ {f:"SEI",s:"SEI - Processo nº 00094.001359/2026-40 enviado",d:"qua 28/10",p:":: Este é um e-mail automático :: O Processo nº ..."},
+ {f:"Coordenação de Gestão de Pessoas",s:"Calendário de capacitações de novembro",d:"ter 27/10",p:"Prezados, segue o calendário ..."}
+];
+const S=[
+{ canal:"email",title:"Notificação automática do SEI",ask:"Chegou junto com outras do mesmo tipo. O que você faz?",ans:"ok",letter:"P",
+  mock:()=>owa({n:4,list:[{f:"SEI",s:"SEI - Processo nº 00268.000371/2026-06 enviado para a unidade",d:"16:19",p:":: Este é um e-mail automático :: O Processo nº 00268...",u:1},...base],
+   subj:"SEI - Processo nº 00268.000371/2026-06 enviado para a unidade",ext:false,ini:"SE",color:"#2B579A",from:"SEI",addr:`<span data-clue="1">sei@${DOM}</span>`,when:"seg 03/11 16:19",
+   body:`<p>:: Este é um e-mail automático ::</p><p>O Processo nº 00268.000371/2026-06 foi enviado para a unidade <b>[sua unidade]</b>.</p><p data-clue="2">Para consultá-lo, acesse o SEI pelo endereço que você já usa.</p>`,sig:"Sistema Eletrônico de Informações"}),
+  why:"Mensagem automática comum do SEI, vinda do domínio institucional, sem link para clicar e sem pedido de senha. Não há o que temer: o caminho seguro é o de sempre, abrindo o SEI pelo favorito.",
+  clues:["Remetente com domínio institucional, sem a faixa de e-mail externo.","Não pede clique, senha nem pressa: só informa e manda usar o caminho conhecido."]},
+
+{ canal:"email",title:"“Atualização obrigatória do SEI”",ask:"Na semana em que o SEI saiu do ar por causa da falha no PHP, chega isto:",ans:"rep",letter:"A",
+  mock:()=>owa({n:5,list:[{f:"SEI - Suporte Presidência",s:"[URGENTE] Atualização obrigatória de acesso ao SEI",d:"09:12",p:"Após o incidente de segurança, todos os usuários...",u:1},...base],
+   subj:"[URGENTE] Atualização obrigatória de acesso ao SEI",ext:true,extClue:"1",ini:"SS",color:"#2B579A",from:"SEI - Suporte Presidência",addr:`<span data-clue="2">suporte-sei@presidencia-gov.com.br</span>`,when:"ter 04/11 09:12",
+   body:`<p>Prezado(a) servidor(a),</p><p>Em razão do incidente de segurança no PHP divulgado nesta semana, <span data-clue="3">todos os usuários devem revalidar suas credenciais em até 2 horas</span>, sob pena de bloqueio do acesso ao SEI.</p><p>${link("Revalidar meu acesso ao SEI","https://sei-presidencia.acesso-gov.net/login","4",true)}</p><p>Atenciosamente,<br>Equipe de Suporte SEI</p>`}),
+  why:"É phishing que usa uma crise real como disfarce. A TI não pede revalidação de senha por link com prazo. O domínio imita o da Presidência, mas não é ele. Se ficar em dúvida sobre o SEI, abra pelo favorito de sempre: se houver aviso real, ele estará lá.",
+  clues:["Faixa de e-mail externo: veio de fora da Presidência.","Domínio presidencia-gov.com.br imita presidencia.gov.br.","Prazo de 2 horas e ameaça de bloqueio.","O botão leva para sei-presidencia.acesso-gov.net, um site falso."]},
+
+{ canal:"teams",title:"Pedido urgente da chefia no Teams",ask:"A conversa é com a conta interna da sua chefia, sem selo de externo. A reunião das 15h existe.",ans:"ver",letter:"A",
+  mock:()=>teams({color:"#C4975C",ini:"CM",name:"Carla Mendes",ext:"",chats:[["Carla Mendes","Preciso de um favor urgente..."],["Equipe de Projetos","Ata de ontem"],["Reunião das 15h","Pauta atualizada"]],
+   msgs:[{w:"Carla Mendes  14:31",t:`Oi! Estou em reunião com o secretário e <span data-clue="1">não consigo atender ligação</span>.`},
+         {w:"Carla Mendes  14:32",t:`Preciso que você me mande <span data-clue="2">agora, por aqui, a planilha da equipe com CPF, telefone e endereço de todos</span>, para um cadastro do evento de amanhã. <span data-clue="3">Não comenta com ninguém ainda</span>, depois eu explico.`}]}),
+  why:"A conta é da casa e não há link, então pode ser a Carla de verdade, ou a conta dela pode ter sido invadida. O pedido envolve dados pessoais de colegas, com pressa e sigilo, e bloqueia a ligação. Não envie nada: ligue para o ramal da Carla ou fale com ela pessoalmente. Se ela não fez o pedido, aí sim avise a ETIR.",
+  clues:["“Não consigo atender ligação”: impede a verificação.","Dados pessoais de colegas, por um canal improvisado e com pressa.","Pedido de sigilo: “não comenta com ninguém”."]},
+
+{ canal:"cel",title:"Aprovação de entrada no autenticador",ask:"São 23h, você está em casa e não está tentando entrar em nada.",ans:"rep",letter:"U",
+  mock:()=>phone(`<div class="notif"><div class="app"><span>AUTENTICADOR</span><span>agora</span></div><b>Aprovar entrada?</b>Conta institucional · correio</div>
+   <div class="auth"><div style="font-weight:600">Aprovar entrada?</div><div style="font-size:13px;color:#666">Digite o número exibido na tela de login</div><div class="num" data-clue="1" style="font-size:28px;letter-spacing:10px;color:#999;border:2px dashed #CCC;border-radius:10px;padding:6px">_ _</div>
+   <div class="meta" data-clue="2">Aplicativo: Outlook Web<br>Local: São Paulo, SP (aproximado)<br>Horário: 23:07</div><div class="bb"><span class="no">Negar</span><span class="yes">Aprovar</span></div></div>
+   <div class="notif" data-clue="3"><div class="app"><span>AUTENTICADOR</span><span>2 min atrás</span></div><b>Aprovar entrada?</b>3 solicitações anteriores</div>`,
+   "Alguém já tem a sua senha e está tentando passar pela segunda etapa. Os pedidos se repetem para vencer pelo cansaço. Às vezes vem junto uma ligação de um falso suporte pedindo o número."),
+  why:"Se você não iniciou o login, o pedido é de outra pessoa que já conhece sua senha. Negue, troque a senha pelo caminho oficial e avise a ETIR. Aprovar “para parar de apitar” entrega a conta.",
+  clues:["Pede o número que aparece na tela de login. Essa tela não é sua: está com quem tenta entrar.","Horário e local que não são seus.","Vários pedidos seguidos: tática de cansaço."]},
+
+{ canal:"email",title:"Convocação do “Gabinete” com anexo protegido",ask:"O assunto parece importante e o prazo é curto.",ans:"rep",letter:"P",
+  mock:()=>owa({n:3,list:[{f:"Gabinete - Casa Civil",s:"Convocação: reunião extraordinária reservada",d:"10:47",p:"Por determinação superior, confirme presença...",u:1},...base],
+   subj:"Convocação: reunião extraordinária reservada",ext:true,extClue:"1",ini:"GC",color:"#107C41",from:"Gabinete - Casa Civil",addr:`<span data-clue="2">gabinete.civil@gov-br-presidencia.org</span>`,when:"qua 05/11 10:47",
+   att:`<div class="att" data-clue="3"><i></i><div><b>Pauta_Reservada.zip</b><br><span style="color:#666">Protegido por senha · 184 KB</span></div></div>`,
+   body:`<p>Prezado(a),</p><p>Por determinação superior, confirme presença na reunião extraordinária de hoje. A pauta segue em anexo protegido. <span data-clue="4">Por sigilo, a senha será enviada por WhatsApp.</span></p><p>${link("Confirmar presença até 14h40","https://gov-br-presidencia.org/confirmar","",false)}</p>`,sig:"Gabinete · Casa Civil"}),
+  why:"É golpe. O domínio imita o gov.br, e anexo compactado com senha é truque para escapar do antivírus do correio. Mandar a senha por outro canal reforça a encenação de sigilo.",
+  clues:["Faixa de e-mail externo.","Domínio gov-br-presidencia.org não é do governo.","Arquivo compactado com senha.","Senha “por WhatsApp”: tira a conversa do canal institucional."]},
+
+{ canal:"email",title:"Manutenção programada da VPN",ask:"Comunicado da área de TI.",ans:"ok",letter:"P",
+  mock:()=>owa({n:2,list:[{f:"DITEC - Suporte",s:"Manutenção programada da VPN: 08/11, 22h às 23h",d:"08:30",p:"Informamos que haverá manutenção programada...",u:1},...base],
+   subj:"Manutenção programada da VPN: 08/11, 22h às 23h",ext:false,ini:"DS",color:"#0B2A4A",from:"DITEC - Suporte",addr:`<span data-clue="1">suporte@${DOM}</span>`,when:"qui 06/11 08:30",
+   body:`<p>Prezado(a) servidor(a),</p><p>Haverá manutenção programada no serviço de VPN no dia 08/11, entre 22h e 23h, com possível indisponibilidade.</p><p data-clue="2">Não é necessária nenhuma ação da sua parte. Em caso de dúvida, abra chamado pelos canais oficiais.</p>`,sig:"DITEC/CGINT · Suporte de Tecnologia"}),
+  why:"Mensagem legítima e informativa: domínio institucional, sem link, sem anexo e sem pedido de ação. Segurança também é não desconfiar de tudo.",
+  clues:["Domínio institucional, sem faixa de e-mail externo.","Não pede senha, clique ou instalação, e indica os canais oficiais."]},
+
+{ canal:"teams",title:"Arquivo de pauta enviado por externo no Teams",ask:"Você não conhece o remetente, mas a reunião existe.",ans:"rep",letter:"A",
+  mock:()=>teams({color:"#4E7DB8",ini:"MS",name:"Marcos Silva",ext:"1",chats:[["Marcos Silva","Pauta_Reuniao_Reservada..."],["Equipe de Projetos","Ok, combinado"]],
+   msgs:[{w:"Marcos Silva  16:02",t:`Boa tarde. <span data-clue="2">Fui orientado a mandar a pauta da reunião do ministro por aqui porque o e-mail não passou.</span>`},
+         {w:"Marcos Silva  16:03",t:`Por favor, <span data-clue="4">abra antes das 17h</span>.`,file:"Pauta_Reuniao_Reservada.html.zip",fsub:"Arquivo compactado · 96 KB",fileClue:"3"}]}),
+  why:"Golpe. O “e-mail não passou” porque o filtro do correio barrou. O atacante trocou de canal para o Teams, onde as pessoas desconfiam menos. Não abra, use o botão de reporte do Teams e avise a ETIR.",
+  clues:["Usuário externo.","Desvia do e-mail, que foi bloqueado.","Arquivo .html.zip: formato comum em golpes.","Prazo curto."]},
+
+{ canal:"cel",title:"Mensagem da “chefia” com número novo",ask:"No WhatsApp, à noite:",ans:"ver",letter:"A",
+  mock:()=>phone(`<div class="wa"><div class="wah"><div class="ava" style="background:#C4975C">CM</div><div><b data-clue="1">+55 61 9 8xxx-1234</b><small>online</small></div></div>
+   <div class="wab"><div class="wasys">Este número não está nos seus contatos.</div>
+   <div class="wam">Oi, é a Carla. Troquei de número, salva esse. <small>21:14</small></div>
+   <div class="wam" data-clue="2">Estou numa situação chata aqui, preciso fazer um Pix de R$ 2.800 pra um fornecedor e meu limite estourou. Consegue me ajudar? Te devolvo amanhã cedo. <small>21:15</small></div>
+   <div class="wam" data-clue="3">Não consigo falar agora, só por mensagem. <small>21:15</small></div></div></div>`,
+   "Foto e nome podem ser copiados de redes sociais. Com IA, até um áudio com a voz da pessoa pode chegar logo depois."),
+  why:"Golpe clássico, cada vez mais convincente com voz clonada. Não transfira nada. Ligue para o número antigo da Carla, que você já tinha, ou use a palavra-código combinada. Se for golpe, avise a pessoa por outro meio.",
+  clues:["Número desconhecido que diz ser de alguém conhecido.","Pedido de dinheiro com urgência.","Recusa de ligação: impede a verificação."]},
+
+{ canal:"qr",title:"Cartaz com QR code no elevador",ask:"Um cartaz com a identidade visual do órgão aparece colado no elevador.",ans:"rep",letter:"P",
+  mock:()=>`<div class="phonewrap" id="frame"><div class="poster"><h4>Novo aplicativo de ponto e acesso</h4><p data-clue="1">Instale até sexta-feira para não perder o acesso ao prédio.</p>${qrSvg()}<p style="font-size:12px;color:#888">Aponte a câmera do celular</p></div>
+   <div class="phone" style="width:260px"><div class="scr" style="min-height:300px"><div class="sbar"><span>9:41</span><span>5G</span></div><div class="notif"><div class="app"><span>CÂMERA</span><span>agora</span></div><b>Abrir no navegador?</b><span data-clue="2">pr-acesso-app.com/instalar</span></div><div class="notif" data-clue="3"><div class="app"><span>NAVEGADOR</span><span></span></div><b>Baixar “PontoPR.apk”?</b>Este tipo de arquivo pode danificar seu dispositivo.</div></div></div></div>`,
+  why:"Golpe por QR code. O código esconde o endereço até você apontar a câmera, e o ataque vai parar no seu celular, fora da proteção do computador do órgão. Aplicativo institucional vem por comunicado oficial e loja oficial, não por cartaz. Não escaneie, não instale e avise a ETIR. Se já instalou, desligue o Wi-Fi e os dados e avise na hora.",
+  clues:["Prazo e ameaça de perder o acesso.","Domínio externo e genérico.","Instalação de aplicativo fora da loja oficial."]},
+
+{ canal:"email",title:"Oferta de emprego com “teste técnico”",ask:"Chega no e-mail institucional, depois de você ter atualizado o seu perfil profissional.",ans:"rep",letter:"P",
+  mock:()=>owa({n:3,list:[{f:"Talent Acquisition · Northbridge",s:"Processo seletivo: próxima etapa (teste técnico)",d:"11:05",p:"Parabéns! Seu perfil foi selecionado para...",u:1},...base],
+   subj:"Processo seletivo: próxima etapa (teste técnico)",ext:true,extClue:"1",ini:"NB",color:"#8764B8",from:"Talent Acquisition · Northbridge",addr:`<span>talent@northbridge-careers.io</span>`,when:"sex 07/11 11:05",
+   body:`<p>Olá!</p><p>Seu perfil foi selecionado para uma vaga remota com remuneração em dólar. A próxima etapa é um teste técnico rápido.</p><p data-clue="2">${link("Baixar o teste (projeto.zip)","https://files-northbridge.dev/projeto.zip","",false)}: <b>descompacte e execute o instalador para iniciar o teste</b>.</p><p data-clue="3">Prazo: 24 horas. Por favor, faça no computador que tiver à mão.</p>`,sig:"Northbridge Talent Team"}),
+  why:"Foi assim que começou o roubo de US$ 6,3 bilhões da Binance, noticiado em 3/11/2026: um falso recrutador, um “teste técnico” com código malicioso, executado no computador de trabalho. Assunto pessoal não se resolve no equipamento do órgão, e nada de executar arquivo de desconhecidos.",
+  clues:["E-mail externo em assunto pessoal, na caixa do trabalho.","Pede para baixar e executar um programa.","Prazo curto e “qualquer computador”."]}
 ];
 
-let current = 0;
-let correct = 0;
-let score = 0;
-let streak = 0;
-let startTime = null;
-let timerInterval = null;
-let answers = [];
+/* ---------- estado ---------- */
+let order=[],i=0,hits=0,blocked=0,golpes=0,t0=0,tick=null,ans=[];
+const $=id=>document.getElementById(id);
+function show(id){["home","quiz","res"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"})}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 
-function $(id) { return document.getElementById(id); }
-function escapeHtml(str) {
-  if (str === null || str === undefined) return "";
-  return String(str)
-    .replace(/&/g, "&amp;").replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;").replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-function show(el) { $(el).classList.remove("hidden"); }
-function hide(el) { $(el).classList.add("hidden"); }
-function hideAll() { ["welcome", "briefing", "quiz", "result"].forEach(hide); }
+function start(){order=S.map((_,k)=>k);i=0;hits=0;blocked=0;ans=[];golpes=S.filter(s=>s.ans!=="ok").length;t0=Date.now();clearInterval(tick);tick=setInterval(()=>$("clock").textContent=fmt(Math.floor((Date.now()-t0)/1000)),500);show("quiz");render()}
 
-function showBriefing() { hideAll(); show("briefing"); window.scrollTo({ top: 0, behavior: "smooth" }); }
-function backHome() { hideAll(); show("welcome"); window.scrollTo({ top: 0, behavior: "smooth" }); }
-
-function startQuiz() {
-  current = 0; correct = 0; score = 0; streak = 0; answers = [];
-  startTime = Date.now();
-  hideAll(); show("quiz");
-  startTimer(); renderQuestion();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+function render(){
+  const s=S[order[i]];
+  $("step").textContent=`Situação ${i+1} de ${S.length}`;$("bar").style.width=(i/S.length*100)+"%";$("hits").textContent=hits;
+  const c={email:["E-mail · Outlook Web","c-email"],teams:["Microsoft Teams","c-teams"],cel:["Celular","c-cel"],qr:["QR code","c-qr"]}[s.canal];
+  $("canal").textContent=c[0];$("canal").className="canal "+c[1];
+  $("qt").textContent=s.title;$("qp").textContent=s.ask;
+  $("mock").innerHTML=s.mock();
+  $("fb").className="hidden";$("fb").innerHTML="";
+  document.querySelectorAll(".ch").forEach(b=>{b.disabled=false;b.classList.remove("pick")});
+  wireLinks();
 }
 
-function startTimer() {
-  stopTimer();
-  timerInterval = setInterval(() => {
-    const seconds = Math.floor((Date.now() - startTime) / 1000);
-    $("timer").textContent = formatTime(seconds);
-  }, 300);
-}
-function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
-function formatTime(seconds) {
-  const mm = String(Math.floor(seconds / 60)).padStart(2, "0");
-  const ss = String(seconds % 60).padStart(2, "0");
-  return `${mm}:${ss}`;
+function wireLinks(){
+  const sb=$("sb");
+  document.querySelectorAll("#mock [data-href]").forEach(el=>{
+    const on=()=>{if(sb){sb.style.display="";sb.textContent=el.dataset.href;sb.classList.add("on")}};
+    const off=()=>{if(sb)sb.classList.remove("on")};
+    el.addEventListener("mouseenter",on);el.addEventListener("mouseleave",off);el.addEventListener("focus",on);el.addEventListener("blur",off);
+    el.addEventListener("click",e=>{e.preventDefault();on();});
+  });
 }
 
-function renderQuestion() {
-  const ex = EXERCISES[current];
-  $("stepLabel").textContent = `Questão ${current + 1} de ${EXERCISES.length}`;
-  $("progressBar").style.width = `${(current / EXERCISES.length) * 100}%`;
-  $("scoreNow").textContent = score;
-  $("scenarioTitle").textContent = ex.title;
-  $("scenarioPrompt").textContent = ex.prompt;
+function answer(a){
+  if(!$("fb").classList.contains("hidden"))return;
+  const s=S[order[i]],ok=a===s.ans;
+  if(ok)hits++;
+  if(s.ans!=="ok"&&a!=="ok")blocked++;
+  ans.push({s,a,ok});
+  $("hits").textContent=hits;
+  document.querySelectorAll(".ch").forEach(b=>{b.disabled=true;if(b.dataset.a===a)b.classList.add("pick")});
+  const fr=$("frame");if(fr){fr.classList.add("reveal");if(s.ans==="ok")fr.classList.add("okmsg")}
+  const near=(!ok&&s.ans==="ver"&&a==="rep")||(!ok&&s.ans==="rep"&&a==="ver")||(!ok&&s.ans==="ok"&&a==="ver");
+  let head;
+  if(ok)head="Boa decisão.";
+  else if(s.ans==="ok"&&a==="ver")head="Sem problema: confirmar nunca é erro. Mas esta era legítima.";
+  else if(near)head="Quase. Você não caiu, mas há um jeito melhor.";
+  else if(a==="ok")head="Cuidado: esta você teria deixado passar.";
+  else head="Esta era legítima. Na dúvida, reportar não é falta grave, mas vale reconhecer os sinais de uma mensagem normal.";
+  const fb=$("fb");fb.className="fb "+(ok||near?"good":"bad");
+  fb.innerHTML=`<h3>${head}</h3><p><span class="letter">${s.letter}</span><b>Resposta esperada: ${LABEL[s.ans]}.</b> ${s.why}</p>
+   <ul class="clues ${s.ans==="ok"?"":"bad"}">${s.clues.map((c,k)=>`<li><b>${k+1}</b><span>${c}</span></li>`).join("")}</ul>
+   <p style="font-size:13px;color:#555;margin-top:6px">Os números na tela mostram onde estava cada pista.</p>
+   <div class="next"><button class="bp" id="nx" onclick="next()">${i===S.length-1?"Ver resultado":"Próxima situação"} →</button></div>`;
+  $("nx").focus({preventScroll:true});fb.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function next(){if(i>=S.length-1)return finish();i++;render();window.scrollTo({top:0,behavior:"smooth"})}
 
-  const pill = $("channelPill");
-  pill.className = `pill ${ex.channel}`;
-  pill.textContent = labelForChannel(ex.channel);
-
-  $("riskTags").innerHTML = ex.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("");
-  $("mockContainer").innerHTML = renderMock(ex.mock, ex.channel);
-
-  $("feedback").className = "hidden";
-  $("feedback").innerHTML = "";
-  document.querySelectorAll(".choice").forEach(b => b.disabled = false);
+function finish(){
+  clearInterval(tick);const el=Math.floor((Date.now()-t0)/1000),p=Math.round(hits/S.length*100);
+  $("rhit").textContent=`${hits}/${S.length}`;$("rpct").textContent=`${p}% de acerto`;$("rblock").textContent=`${blocked}/${golpes}`;$("rtime").textContent=fmt(el);
+  let g,d,t,l;
+  if(p>=90){g="Sentinela";d="Decide bem sob pressão.";t="Excelente.";l="Você reconheceu os golpes e não desconfiou do que era legítimo. Ajude um colega: mostre a ele o caminho do botão de reporte e o e-mail da ETIR."}
+  else if(p>=70){g="Atento";d="Bom resultado; revise os itens marcados.";t="Bom trabalho.";l="Você acertou a maior parte. Os pontos de atenção costumam ser pedidos de autoridade e mensagens no Teams ou no celular, onde a gente desconfia menos."}
+  else{g="Em treino";d="Vale refazer depois de rever a PAUSA.";t="Missão concluída.";l="Os golpes estão difíceis de perceber, e por isso o método importa mais do que o olho treinado: pare diante da pressão e confirme por um caminho que você já tinha."}
+  $("rgrade").textContent=g;$("rgd").textContent=d;$("rt").textContent=t;$("rl").textContent=l;
+  $("rev").innerHTML=ans.map((x,k)=>`<div class="ri"><div><div class="t">${k+1}. ${esc(x.s.title)}</div><div class="m">Sua escolha: ${LABEL[x.a]} · Esperado: ${LABEL[x.s.ans]}</div></div><span class="bd ${x.ok?"g":"r"}">${x.ok?"certo":"revisar"}</span></div>`).join("");
+  show("res");
 }
 
-function labelForChannel(channel) {
-  return { email: "E-mail / Exchange", teams: "Microsoft Teams", mfa: "MFA", qr: "QR code" }[channel] || "Cenário";
-}
-
-function renderMock(mock, channel) {
-  if (mock.type === "email") return renderEmail(mock, channel);
-  if (mock.type === "teams") return renderTeams(mock, channel);
-  if (mock.type === "mfa") return renderMfa(mock, channel);
-  if (mock.type === "qr") return renderQr(mock, channel);
-  return "";
-}
-
-function renderEmail(e, channel) {
-  const paragraphs = e.body.map(p => `<p>${escapeHtml(p)}</p>`).join("");
-  const btn = e.button ? `<p><span class="fake-button">${escapeHtml(e.button)}</span></p>` : "";
-  return `<div class="mock">
-    <div class="mock-top ${channel}"><span>${escapeHtml(e.top)}</span><span>Simulação</span></div>
-    <div class="fields">
-      <div class="field-row"><span class="lbl">De:</span><span class="val">${escapeHtml(e.from)}</span></div>
-      <div class="field-row"><span class="lbl">Para:</span><span class="val">${escapeHtml(e.to)}</span></div>
-      <div class="field-row"><span class="lbl">Assunto:</span><span class="val"><strong>${escapeHtml(e.subject)}</strong></span></div>
-    </div>
-    <div class="body">${paragraphs}${btn}</div>
-    <div class="sig">${escapeHtml(e.sig)}</div>
-  </div>`;
-}
-
-function renderTeams(t, channel) {
-  return `<div class="mock">
-    <div class="mock-top ${channel}"><span>${escapeHtml(t.top)}</span><span>Simulação</span></div>
-    <div class="teams-chat">
-      ${t.messages.map(m => `<div class="bubble"><div class="sender">${escapeHtml(m.sender)}</div><div>${escapeHtml(m.text)}</div></div>`).join("")}
-    </div>
-  </div>`;
-}
-
-function renderMfa(m, channel) {
-  return `<div class="mock">
-    <div class="mock-top ${channel}"><span>${escapeHtml(m.top)}</span><span>Simulação</span></div>
-    <div class="mfa-box">
-      <div class="mfa-num">${escapeHtml(m.number)}</div>
-      <div><h2 style="font-size:22px;color:var(--slate-900);margin-bottom:5px;">${escapeHtml(m.title)}</h2><p>${escapeHtml(m.body)}</p><p class="small" style="margin-top:8px;">${escapeHtml(m.detail)}</p></div>
-    </div>
-  </div>`;
-}
-
-function renderQr(q, channel) {
-  return `<div class="mock">
-    <div class="mock-top ${channel}"><span>${escapeHtml(q.top)}</span><span>Simulação</span></div>
-    <div class="body qr-wrap">
-      <div class="fake-qr" aria-label="QR code simulado"></div>
-      <div style="flex:1;min-width:220px;"><h2 style="font-size:22px;color:var(--slate-900);margin-bottom:8px;">${escapeHtml(q.heading)}</h2><p>${escapeHtml(q.body)}</p><p><span class="fake-link">${escapeHtml(q.link)}</span></p><p class="small">${escapeHtml(q.note)}</p></div>
-    </div>
-  </div>`;
-}
-
-function answer(choice) {
-  const ex = EXERCISES[current];
-  const ok = choice === ex.truth;
-  if (ok) { correct++; streak++; score += 100 + Math.min(streak - 1, 3) * 10; } else { streak = 0; }
-  answers.push({ index: current, choice, truth: ex.truth, ok });
-  $("scoreNow").textContent = score;
-  document.querySelectorAll(".choice").forEach(b => b.disabled = true);
-
-  const fb = $("feedback");
-  fb.className = `feedback ${ok ? "good" : "bad"}`;
-  fb.innerHTML = `
-    <h3><span class="badge">${ok ? "✓" : "!"}</span>${ok ? "Decisão correta." : "Decisão insegura neste cenário."}</h3>
-    <p><strong>Atitude esperada:</strong> ${escapeHtml(CHOICES[ex.truth])}. ${ex.why}</p>
-    <div class="signals"><div class="label">Sinais que deveriam orientar a decisão</div><ul>${ex.signals.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul></div>
-    <div class="next-row"><button class="btn-primary" onclick="nextQuestion()">${current === EXERCISES.length - 1 ? "Ver resultado" : "Próxima missão"} <span aria-hidden="true">→</span></button></div>
-  `;
-  fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-
-function nextQuestion() {
-  if (current >= EXERCISES.length - 1) return showResult();
-  current++;
-  renderQuestion();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function showResult() {
-  stopTimer();
-  hideAll(); show("result");
-  const total = EXERCISES.length;
-  const pct = Math.round((correct / total) * 100);
-  const elapsed = Math.floor((Date.now() - startTime) / 1000);
-  $("finalScore").textContent = score;
-  $("scoreDetail").textContent = `${score} de ${total * 130} possíveis com bônus de sequência`;
-  $("finalCorrect").textContent = `${correct}/${total}`;
-  $("percentCorrect").textContent = `${pct}% de acerto`;
-  $("finalTime").textContent = formatTime(elapsed);
-
-  let grade, desc, title, lead;
-  if (pct >= 88) {
-    grade = "Sentinela"; desc = "Excelente decisão sob pressão."; title = "Missão concluída com alto desempenho."; lead = "Você reconheceu vetores técnicos e de engenharia social. Mantenha a rotina PVR e ajude colegas a validarem pedidos urgentes.";
-  } else if (pct >= 63) {
-    grade = "Atento"; desc = "Bom desempenho; revise os erros."; title = "Missão concluída."; lead = "Você tomou a decisão correta na maioria dos cenários. O ponto de atenção costuma estar em autoridade, Teams e validação por canal independente.";
-  } else {
-    grade = "Reforço"; desc = "Refaça o exercício após revisar o protocolo."; title = "Missão concluída com necessidade de reforço."; lead = "O resultado indica risco operacional. Priorize a análise de domínio, urgência, pedido de credencial, MFA e anexos antes de agir.";
-  }
-  $("grade").textContent = grade; $("gradeDesc").textContent = desc; $("resultTitle").textContent = title; $("resultLead").textContent = lead;
-
-  $("reviewList").innerHTML = answers.map(a => {
-    const ex = EXERCISES[a.index];
-    return `<div class="review-item">
-      <div><div class="review-title">${a.index + 1}. ${escapeHtml(ex.title)}</div><div class="review-meta">Sua escolha: ${escapeHtml(CHOICES[a.choice])} · Esperado: ${escapeHtml(CHOICES[a.truth])}</div></div>
-      <div class="review-badge ${a.ok ? "good" : "bad"}">${a.ok ? "correto" : "revisar"}</div>
-    </div>`;
-  }).join("");
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function restart() { startQuiz(); }
-
-document.addEventListener("keydown", (ev) => {
-  if ($("quiz").classList.contains("hidden")) return;
-  if (!["1", "2", "3"].includes(ev.key)) return;
-  const visibleFeedback = !$("feedback").classList.contains("hidden");
-  if (visibleFeedback) return;
-  const map = { "1": "safe", "2": "report", "3": "verify" };
-  answer(map[ev.key]);
+document.addEventListener("keydown",e=>{
+  if($("quiz").classList.contains("hidden"))return;
+  if(!$("fb").classList.contains("hidden")){if(e.key==="Enter"&&document.activeElement.id!=="nx")next();return}
+  const m={"1":"ok","2":"rep","3":"ver"}[e.key];if(m)answer(m);
 });
 </script>
 </body>
