@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Treinamento prático de conscientização contra phishing e golpes por e-mail, Teams, celular e QR code. Presidência da República.">
+<meta name="description" content="Treinamento prático de conscientização contra phishing e golpes por e-mail, Teams, WhatsApp, celular e QR code. Presidência da República.">
 <title>Missão Antiphishing PR · Treinamento</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -62,7 +62,7 @@ h1{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;color:v
 .qhead h2{font-size:clamp(20px,2.6vw,28px);color:var(--navy);line-height:1.15}
 .qhead p{color:var(--ink2);margin-top:4px}
 .canal{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;border-radius:99px;padding:5px 10px;margin-bottom:8px}
-.c-email{background:#E6F0FA;color:var(--blue-d)}.c-teams{background:#EDEBFA;color:#4B3FA0}.c-cel{background:var(--warn-s);color:var(--warn)}.c-qr{background:#EEF1F4;color:#334}
+.c-email{background:#E6F0FA;color:var(--blue-d)}.c-teams{background:#EDEBFA;color:#4B3FA0}.c-cel{background:var(--warn-s);color:var(--warn)}.c-qr{background:#EEF1F4;color:#334}.c-wa{background:#E3F6EC;color:#0B6B4F}
 .sim{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--bad);border:1.5px solid var(--bad);border-radius:6px;padding:3px 8px;white-space:nowrap}
 
 /* ---------- OWA ---------- */
@@ -164,6 +164,10 @@ h1{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;color:v
 .wam{background:#fff;border-radius:8px;padding:8px 10px;max-width:85%;box-shadow:0 1px 1px rgba(0,0,0,.08)}
 .wam small{display:block;text-align:right;color:#999;font-size:11px}
 .wasys{align-self:center;background:#FFF5C4;color:#6B5B00;font-size:12px;border-radius:8px;padding:5px 10px;text-align:center}
+.wasys .wbt{display:flex;gap:14px;justify-content:center;margin-top:4px;font-weight:700}.wasys .wbt span{color:#B3261E}.wasys .wbt span+span+span{color:#008069}
+.wav{display:flex;align-items:center;gap:8px;min-width:190px}.wav .pl{font-size:16px;color:#54656F}.wav .wf{flex:1;height:18px;background:repeating-linear-gradient(90deg,#8696A0 0 3px,transparent 3px 6px);-webkit-mask:linear-gradient(#000,#000);opacity:.8;border-radius:2px}.wav .d{font-size:11px;color:#667781}
+.wag{font-size:11.5px;font-weight:700;color:#C4975C;display:block;margin-bottom:2px}
+.wain{display:flex;gap:6px;padding:8px;background:#F0F2F5}.wain i{flex:1;height:30px;border-radius:15px;background:#fff}
 .poster{width:320px;background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.1);text-align:center}
 .poster h4{color:var(--navy);font-size:18px;margin-bottom:8px}
 .poster p{font-size:13.5px;color:#444}
@@ -240,7 +244,7 @@ h1{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;color:v
 <body>
 <header class="top">
   <div class="b"><div class="crest" aria-hidden="true">PR</div><div><div class="t1">Missão Antiphishing</div><div class="t2">Treinamento prático · Presidência da República</div></div></div>
-  <div class="r">E-mail · Teams · Celular · QR code</div>
+  <div class="r">E-mail · Teams · WhatsApp · Celular · QR code</div>
 </header>
 <div class="flag" aria-hidden="true"><i></i><i></i></div>
 
@@ -263,7 +267,7 @@ h1{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;color:v
       <div class="btns"><button class="bp" onclick="start()">Começar <span aria-hidden="true">→</span></button></div>
     </div>
     <div class="side">
-      <div class="mini"><div class="k">Duração</div><div class="v">5 a 8 minutos</div><div class="d">10 situações, com explicação depois de cada resposta.</div></div>
+      <div class="mini"><div class="k">Duração</div><div class="v">5 a 8 minutos</div><div class="d">11 situações, com explicação depois de cada resposta.</div></div>
       <div class="mini"><div class="k">Dica de uso</div><div class="v">Passe o mouse nos links</div><div class="d">Como no navegador, o endereço real aparece no canto inferior. No celular, toque no link.</div></div>
       <div class="mini"><div class="k">Para reportar de verdade</div><div class="v">etir@presidencia.gov.br</div><div class="d">Ou o botão de reporte do Outlook, quando disponível.</div></div>
     </div>
@@ -273,7 +277,7 @@ h1{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;color:v
 <!-- QUIZ -->
 <section id="quiz" class="hidden">
   <div class="status">
-    <div class="step" id="step">Situação 1 de 10</div>
+    <div class="step" id="step">Situação 1 de 11</div>
     <div class="prog"><span id="bar"></span></div>
     <div class="chip">Acertos: <b id="hits">0</b></div>
     <div class="chip" id="clock">00:00</div>
@@ -300,7 +304,7 @@ h1{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;color:v
   <p class="lead" id="rl"></p>
   <div class="rg">
     <div class="rc p"><div class="k">Nível</div><div class="v" id="rgrade">–</div><div class="d" id="rgd"></div></div>
-    <div class="rc"><div class="k">Acertos</div><div class="v" id="rhit">0/10</div><div class="d" id="rpct"></div></div>
+    <div class="rc"><div class="k">Acertos</div><div class="v" id="rhit">0/11</div><div class="d" id="rpct"></div></div>
     <div class="rc"><div class="k">Golpes barrados</div><div class="v" id="rblock">0</div><div class="d">entre os golpes da missão</div></div>
     <div class="rc"><div class="k">Tempo</div><div class="v" id="rtime">00:00</div><div class="d">tempo total</div></div>
   </div>
@@ -425,6 +429,15 @@ const S=[
   why:"Mensagem legítima e informativa: domínio institucional, sem link, sem anexo e sem pedido de ação. Segurança também é não desconfiar de tudo.",
   clues:["Domínio institucional, sem faixa de e-mail externo.","Não pede senha, clique ou instalação, e indica os canais oficiais."]},
 
+{ canal:"wa",title:"Código de 6 dígitos no grupo da equipe",ask:"Você não pediu nada, mas chegou um SMS. Logo depois, no grupo de trabalho:",ans:"rep",letter:"S",
+  mock:()=>phone(`<div class="notif" data-clue="1"><div class="app"><span>MENSAGENS · SMS</span><span>agora</span></div><b>Código do WhatsApp: 482-913</b>Não compartilhe este código com ninguém.</div>
+   <div class="wa"><div class="wah"><div class="ava" style="background:#4E7DB8">EP</div><div><b>Equipe de Projetos</b><small>Rafael, Carla, você e mais 14</small></div></div>
+   <div class="wab"><div class="wam" data-clue="2"><span class="wag">Rafael</span>Gente, mandei sem querer um código por SMS pra alguns de vocês. Podem me reenviar no privado? 🙏 <small>18:42</small></div>
+   <div class="wam" data-clue="3"><span class="wag">Rafael</span>É rapidinho, preciso pra entrar no grupo do evento de amanhã <small>18:43</small></div></div><div class="wain"><i></i></div></div>`,
+   "A conta do Rafael já foi tomada. Agora o golpista pede o código de cada colega para tomar a próxima conta, e a seguinte. Com cada conta, pede Pix aos contatos."),
+  why:"Código de verificação é a chave da sua conta: quem o recebe registra o seu WhatsApp no aparelho dele. Ninguém precisa do seu código para nada. Não envie, ligue para o Rafael pelo telefone que você já tinha e avise o grupo de que a conta dele foi tomada. Como é um grupo de trabalho, avise também a ETIR. E ative a confirmação em duas etapas: com ela, mesmo quem tiver o código não entra sem o seu PIN.",
+  clues:["SMS com código que você não pediu: alguém está tentando entrar na sua conta.","Conta conhecida pedindo o código: ela provavelmente já foi tomada.","Pressa e pretexto banal para pedir algo que nunca se repassa."]},
+
 { canal:"teams",title:"Arquivo de pauta enviado por externo no Teams",ask:"Você não conhece o remetente, mas a reunião existe.",ans:"rep",letter:"A",
   mock:()=>teams({color:"#4E7DB8",ini:"MS",name:"Marcos Silva",ext:"1",chats:[["Marcos Silva","Pauta_Reuniao_Reservada..."],["Equipe de Projetos","Ok, combinado"]],
    msgs:[{w:"Marcos Silva  16:02",t:`Boa tarde. <span data-clue="2">Fui orientado a mandar a pauta da reunião do ministro por aqui porque o e-mail não passou.</span>`},
@@ -432,15 +445,16 @@ const S=[
   why:"Golpe. O “e-mail não passou” porque o filtro do correio barrou. O atacante trocou de canal para o Teams, onde as pessoas desconfiam menos. Não abra, use o botão de reporte do Teams e avise a ETIR.",
   clues:["Usuário externo.","Desvia do e-mail, que foi bloqueado.","Arquivo .html.zip: formato comum em golpes.","Prazo curto."]},
 
-{ canal:"cel",title:"Mensagem da “chefia” com número novo",ask:"No WhatsApp, à noite:",ans:"ver",letter:"A",
-  mock:()=>phone(`<div class="wa"><div class="wah"><div class="ava" style="background:#C4975C">CM</div><div><b data-clue="1">+55 61 9 8xxx-1234</b><small>online</small></div></div>
-   <div class="wab"><div class="wasys">Este número não está nos seus contatos.</div>
-   <div class="wam">Oi, é a Carla. Troquei de número, salva esse. <small>21:14</small></div>
-   <div class="wam" data-clue="2">Estou numa situação chata aqui, preciso fazer um Pix de R$ 2.800 pra um fornecedor e meu limite estourou. Consegue me ajudar? Te devolvo amanhã cedo. <small>21:15</small></div>
-   <div class="wam" data-clue="3">Não consigo falar agora, só por mensagem. <small>21:15</small></div></div></div>`,
-   "Foto e nome podem ser copiados de redes sociais. Com IA, até um áudio com a voz da pessoa pode chegar logo depois."),
-  why:"Golpe clássico, cada vez mais convincente com voz clonada. Não transfira nada. Ligue para o número antigo da Carla, que você já tinha, ou use a palavra-código combinada. Se for golpe, avise a pessoa por outro meio.",
-  clues:["Número desconhecido que diz ser de alguém conhecido.","Pedido de dinheiro com urgência.","Recusa de ligação: impede a verificação."]},
+{ canal:"wa",title:"A “chefia” com número novo",ask:"No WhatsApp, à noite. Chegam um áudio curto e um pedido:",ans:"ver",letter:"A",
+  mock:()=>phone(`<div class="wa"><div class="wah"><div class="ava" style="background:#C4975C">CM</div><div><b data-clue="1">+55 11 90000-0000</b><small>online</small></div></div>
+   <div class="wab"><div class="wasys">Este número não está nos seus contatos.<div class="wbt"><span>Bloquear</span><span>Denunciar</span><span>Adicionar</span></div></div>
+   <div class="wam" data-clue="2">Oi, é a Carla. Troquei de número, salva esse. <small>21:14</small></div>
+   <div class="wam" data-clue="3"><div class="wav"><span class="ava" style="width:26px;height:26px;flex-basis:26px;font-size:10px;background:#C4975C">CM</span><span class="pl">▶</span><span class="wf"></span><span class="d">0:12</span></div><small>21:14</small></div>
+   <div class="wam" data-clue="4">Estou numa situação chata, preciso fazer um Pix de R$ 2.800 pra um fornecedor e meu limite estourou. Consegue me ajudar? Te devolvo amanhã cedo. <small>21:15</small></div>
+   <div class="wam" data-clue="5">Não consigo falar agora, só por mensagem. <small>21:15</small></div></div></div>`,
+   "Foto e nome se copiam de redes sociais. O áudio de 12 segundos pode ter sido feito com a voz da Carla clonada por IA, a partir de vídeos públicos."),
+  why:"Golpe clássico, cada vez mais convincente com voz clonada. Um áudio parecido não prova nada. Não transfira: ligue para o número antigo da Carla, que você já tinha, ou peça a palavra-código combinada. Se for golpe, avise a Carla por outro meio, e use Bloquear e Denunciar no próprio WhatsApp.",
+  clues:["Número que não está nos seus contatos.","“Troquei de número”: a abertura mais comum do golpe.","Áudio curto: a voz pode ser clonada por IA.","Pedido de dinheiro com urgência.","Recusa de ligação: impede a verificação."]},
 
 { canal:"qr",title:"Cartaz com QR code no elevador",ask:"Um cartaz com a identidade visual do órgão aparece colado no elevador.",ans:"rep",letter:"P",
   mock:()=>`<div class="phonewrap" id="frame"><div class="poster"><h4>Novo aplicativo de ponto e acesso</h4><p data-clue="1">Instale até sexta-feira para não perder o acesso ao prédio.</p>${qrSvg()}<p style="font-size:12px;color:#888">Aponte a câmera do celular</p></div>
@@ -467,7 +481,7 @@ function start(){order=S.map((_,k)=>k);i=0;hits=0;blocked=0;ans=[];golpes=S.filt
 function render(){
   const s=S[order[i]];
   $("step").textContent=`Situação ${i+1} de ${S.length}`;$("bar").style.width=(i/S.length*100)+"%";$("hits").textContent=hits;
-  const c={email:["E-mail · Outlook Web","c-email"],teams:["Microsoft Teams","c-teams"],cel:["Celular","c-cel"],qr:["QR code","c-qr"]}[s.canal];
+  const c={email:["E-mail · Outlook Web","c-email"],teams:["Microsoft Teams","c-teams"],cel:["Celular","c-cel"],qr:["QR code","c-qr"],wa:["WhatsApp","c-wa"]}[s.canal];
   $("canal").textContent=c[0];$("canal").className="canal "+c[1];
   $("qt").textContent=s.title;$("qp").textContent=s.ask;
   $("mock").innerHTML=s.mock();
