@@ -34,14 +34,14 @@ main{max-width:1180px;margin:0 auto;padding:28px 16px 90px}
 .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue-d);background:#E6F0FA;border-radius:999px;padding:6px 12px;margin-bottom:14px}
 h1{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;color:var(--navy);margin-bottom:12px}
 .lead{font-size:18px;color:var(--ink2);max-width:66ch}
-.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:28px}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:28px}.hero>*{min-width:0}
 .side{display:grid;gap:14px;align-content:start}
 .mini{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;background:#FAFBFC}
 .mini .k{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
 .mini .v{font-size:19px;font-weight:700;color:var(--navy)}
 .mini .d{font-size:13px;color:var(--mut);margin-top:4px}
 .pausa{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:22px 0 6px}
-.pausa div{border-radius:12px;background:#F2F2F7;padding:12px}
+.pausa div{border-radius:12px;background:#F2F2F7;padding:12px}.pausa div{min-width:0}
 .pausa b{display:block;font-size:26px;color:var(--blue);line-height:1}
 .pausa span{display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-top:6px}
 .pausa small{display:block;font-size:12px;color:var(--mut);margin-top:3px}
@@ -182,6 +182,32 @@ h1{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;color:v
 .reveal [data-clue]::after{content:attr(data-clue);position:absolute;top:-11px;right:-11px;width:22px;height:22px;border-radius:50%;background:var(--bad);color:#fff;font:700 12px/22px "Segoe UI",Arial,sans-serif;text-align:center;z-index:2}
 .reveal.okmsg [data-clue]::after{background:var(--good)}
 
+/* dica das pistas */
+.reveal [data-clue]{cursor:help;outline:none}
+.reveal [data-clue]:focus-visible{box-shadow:0 0 0 3px var(--gold)}
+.reveal [data-clue].hot{animation:pulse 1s ease 2}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(242,183,5,.55)}}
+#tip{position:fixed;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--navy);color:#fff;border-radius:14px;padding:12px 14px 12px 12px;box-shadow:0 12px 32px rgba(11,42,74,.35);display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;pointer-events:none;opacity:0;transform:translateY(4px) scale(.97);transition:opacity .15s,transform .15s}
+#tip.on{opacity:1;transform:none}
+#tip .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;font-size:13px;display:grid;place-items:center}
+#tip .k{display:block;font-size:10.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+#tip.ok{background:#0E5A33}#tip.ok .n{background:#fff;color:var(--good)}#tip.ok .k{color:#BFF0D2}
+#tip::after{content:"";position:absolute;left:var(--ax,50%);width:12px;height:12px;background:inherit;transform:translateX(-50%) rotate(45deg);bottom:-6px}
+#tip.below::after{bottom:auto;top:-6px}
+.clues li{cursor:pointer;border-radius:8px;padding:3px 4px;margin:0 -4px;transition:background .15s}
+.clues li:hover,.clues li:focus-visible{background:rgba(255,255,255,.65);outline:none}
+.tiphint{font-size:13px;color:#555;margin-top:6px}
+
+/* navegação */
+.qnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.qnav .bs,.qnav .bp{min-height:44px;padding:10px 16px}
+.qnav button[disabled]{opacity:.4;cursor:default}
+.qdots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dot{width:28px;height:28px;border-radius:50%;border:1.5px solid #C9D3DF;background:#fff;font-size:12px;font-weight:700;color:var(--mut);display:grid;place-items:center;padding:0}
+.dot.cur{border-color:var(--navy);color:var(--navy);box-shadow:0 0 0 2px var(--navy)}
+.dot.g{background:var(--good);border-color:var(--good);color:#fff}.dot.r{background:var(--bad);border-color:var(--bad);color:#fff}
+.dot[disabled]{opacity:.45;cursor:default}
+
 /* escolhas */
 .chs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
 .ch{text-align:left;border:1.5px solid #D5DCE5;border-radius:14px;padding:14px 16px;background:#fff;display:flex;gap:12px;align-items:flex-start;min-height:88px}
@@ -212,7 +238,8 @@ h1{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;color:v
 .rc .d{font-size:12.5px;color:var(--mut);margin-top:4px}
 .rc.p{background:linear-gradient(135deg,var(--navy),var(--navy2));border:0;color:#fff}.rc.p .k,.rc.p .d{color:#BCCADB}.rc.p .v{color:var(--gold)}
 .rev{display:grid;gap:8px;margin-top:12px}
-.ri{display:flex;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-items:center}
+.ri{width:100%;text-align:left;background:#fff;cursor:pointer;display:flex;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-items:center}
+.ri:hover{border-color:var(--navy)}
 .ri .t{font-weight:700;font-size:14px}.ri .m{font-size:12.5px;color:var(--mut)}
 .bd{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;border-radius:99px;padding:5px 9px;white-space:nowrap}
 .bd.g{background:var(--good-s);color:var(--good)}.bd.r{background:var(--bad-s);color:var(--bad)}
@@ -224,14 +251,29 @@ h1{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;color:v
 @media (max-width:980px){
   .owabody{grid-template-columns:1fr}.fold{display:none}.list{border-right:0;border-bottom:1px solid var(--line)}
   .list .item:not(.on){display:none}
-  .tbody{grid-template-columns:1fr}.trail,.tlist{display:none}
+  .tbody{grid-template-columns:minmax(0,1fr)}.tchat{min-width:0}.owabody{grid-template-columns:minmax(0,1fr)!important}.read,.list{min-width:0}.thead{flex-wrap:wrap;height:auto;min-height:56px;padding-top:8px;padding-bottom:8px}.trail,.tlist{display:none}
   .hero{grid-template-columns:1fr}
 }
 @media (max-width:720px){
-  .panel{padding:20px}
+  main{padding:16px 10px 90px}
+  .panel{padding:16px}
+  .phonewrap{padding:14px 8px;gap:16px}
+  .phone{width:min(300px,100%)}
+  .poster{width:100%;max-width:320px}
+  .adhint{max-width:100%}
+  .qhead h2{font-size:21px}
+  .ch{min-height:0;padding:12px 14px}
+  .qnav{flex-wrap:wrap}.qnav .qdots{order:-1;width:100%}.qnav .bs,.qnav .bp{flex:1;justify-content:center}
+  .dot{width:24px;height:24px;font-size:11px}.qdots{gap:4px}
+  .sender{flex-wrap:wrap}.sender .when{margin-left:52px}
+  .read .subj{font-size:18px}
+  .tmsgs{padding:12px}.thead{padding:0 12px}
+  .att{max-width:100%}
+  .fb{padding:14px}
+  .etir b{font-size:18px;word-break:break-all}
   .chs{grid-template-columns:1fr}
   .status{grid-template-columns:1fr auto auto}.status .prog{grid-column:1/-1;order:4}
-  .pausa{grid-template-columns:repeat(5,1fr);gap:6px}.pausa small{display:none}
+  .pausa{grid-template-columns:repeat(5,1fr);gap:6px}.pausa small{display:none}.pausa div{padding:8px 4px;text-align:center}.pausa span{font-size:10.5px;overflow-wrap:anywhere}.pausa b{font-size:22px}
   .rg{grid-template-columns:repeat(2,1fr)}
   .cmd .srch{width:auto;flex:1}.cmd .new{display:none}
   .owabar .ic:not(:last-of-type){display:none}
@@ -264,7 +306,7 @@ h1{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;color:v
         <div><b>A</b><span>Avise</span><small>Mesmo se já clicou.</small></div>
       </div>
       <p class="note">Todas as mensagens são simulações com nomes, endereços e números fictícios. Nenhuma resposta é enviada ou guardada: o resultado existe só nesta aba do navegador.</p>
-      <div class="btns"><button class="bp" onclick="start()">Começar <span aria-hidden="true">→</span></button></div>
+      <div class="btns"><button class="bp" data-act="start">Começar <span aria-hidden="true">→</span></button></div>
     </div>
     <div class="side">
       <div class="mini"><div class="k">Duração</div><div class="v">5 a 8 minutos</div><div class="d">11 situações, com explicação depois de cada resposta.</div></div>
@@ -289,11 +331,16 @@ h1{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;color:v
     </div>
     <div id="mock"></div>
     <div class="chs" role="group" aria-label="O que você faz?">
-      <button class="ch g" data-a="ok" onclick="answer('ok')"><span class="k">1</span><span><b>É legítima</b><small>Sigo pelo caminho de sempre, sem digitar senha em link.</small></span></button>
-      <button class="ch r" data-a="rep" onclick="answer('rep')"><span class="k">2</span><span><b>É golpe: reporto</b><small>Não clico, não abro, não aprovo e aviso a ETIR.</small></span></button>
-      <button class="ch v" data-a="ver" onclick="answer('ver')"><span class="k">3</span><span><b>Confirmo antes</b><small>Não faço nada até confirmar por um contato que eu já tinha.</small></span></button>
+      <button class="ch g" data-a="ok" data-act="ans:ok"><span class="k">1</span><span><b>É legítima</b><small>Sigo pelo caminho de sempre, sem digitar senha em link.</small></span></button>
+      <button class="ch r" data-a="rep" data-act="ans:rep"><span class="k">2</span><span><b>É golpe: reporto</b><small>Não clico, não abro, não aprovo e aviso a ETIR.</small></span></button>
+      <button class="ch v" data-a="ver" data-act="ans:ver"><span class="k">3</span><span><b>Confirmo antes</b><small>Não faço nada até confirmar por um contato que eu já tinha.</small></span></button>
     </div>
     <div id="fb" class="hidden" aria-live="polite"></div>
+    <div class="qnav">
+      <button class="bs" id="pv" data-act="prev">← Anterior</button>
+      <div class="qdots" id="qdots" aria-label="Situações"></div>
+      <button class="bp" id="nx" data-act="next">Próxima →</button>
+    </div>
   </div>
 </section>
 
@@ -318,10 +365,11 @@ h1{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;color:v
     <div><b>A</b><span>Avise</span><small>Cedo, mesmo sem certeza.</small></div>
   </div>
   <div class="etir"><b>etir@presidencia.gov.br</b><span>Recebeu algo parecido de verdade? Não encaminhe para colegas. Use o botão de reporte do Outlook, quando disponível, ou escreva para a ETIR contando quando chegou e o que você fez.</span></div>
-  <div class="btns"><button class="bp" onclick="start()">Fazer de novo</button><button class="bs" onclick="window.print()">Imprimir ou salvar em PDF</button></div>
+  <div class="btns"><button class="bp" data-act="start">Fazer de novo</button><button class="bs" data-act="print">Imprimir ou salvar em PDF</button></div>
 </section>
 </main>
 
+<div id="tip" role="tooltip" aria-hidden="true"></div>
 <footer class="foot">Simulação educativa · Golpe de verdade: botão de reporte do Outlook ou <b>etir@presidencia.gov.br</b></footer>
 
 <script>
@@ -471,16 +519,18 @@ const S=[
 ];
 
 /* ---------- estado ---------- */
-let order=[],i=0,hits=0,blocked=0,golpes=0,t0=0,tick=null,ans=[];
+let i=0,far=0,t0=0,tEnd=0,tick=null,ans=[];
 const $=id=>document.getElementById(id);
 function show(id){["home","quiz","res"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"})}
 function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+const hitsN=()=>ans.filter(x=>x&&x.ok).length;
 
-function start(){order=S.map((_,k)=>k);i=0;hits=0;blocked=0;ans=[];golpes=S.filter(s=>s.ans!=="ok").length;t0=Date.now();clearInterval(tick);tick=setInterval(()=>$("clock").textContent=fmt(Math.floor((Date.now()-t0)/1000)),500);show("quiz");render()}
+function start(){i=0;far=0;tEnd=0;ans=new Array(S.length).fill(null);t0=Date.now();clearInterval(tick);tick=setInterval(()=>$("clock").textContent=fmt(Math.floor((Date.now()-t0)/1000)),500);show("quiz");render()}
 
 function render(){
-  const s=S[order[i]];
-  $("step").textContent=`Situação ${i+1} de ${S.length}`;$("bar").style.width=(i/S.length*100)+"%";$("hits").textContent=hits;
+  hideTip();
+  const s=S[i];
+  $("step").textContent=`Situação ${i+1} de ${S.length}`;$("bar").style.width=(ans.filter(Boolean).length/S.length*100)+"%";$("hits").textContent=hitsN();
   const c={email:["E-mail · Outlook Web","c-email"],teams:["Microsoft Teams","c-teams"],cel:["Celular","c-cel"],qr:["QR code","c-qr"],wa:["WhatsApp","c-wa"]}[s.canal];
   $("canal").textContent=c[0];$("canal").className="canal "+c[1];
   $("qt").textContent=s.title;$("qp").textContent=s.ask;
@@ -488,7 +538,21 @@ function render(){
   $("fb").className="hidden";$("fb").innerHTML="";
   document.querySelectorAll(".ch").forEach(b=>{b.disabled=false;b.classList.remove("pick")});
   wireLinks();
+  if(ans[i])feedback(false);
+  nav();
 }
+
+function nav(){
+  $("pv").disabled=i===0;
+  const done=!!ans[i];
+  $("nx").disabled=!done;
+  $("nx").textContent=(i===S.length-1?"Ver resultado":"Próxima")+" →";
+  $("qdots").innerHTML=S.map((_,k)=>{const a=ans[k];const cls=(k===i?" cur":"")+(a?(a.ok?" g":" r"):"");const can=k<=far;
+    return `<button class="dot${cls}" data-act="go:${k}" ${can?"":"disabled"} aria-label="Situação ${k+1}${a?(a.ok?", certa":", revisar"):""}"${k===i?' aria-current="step"':""}>${k+1}</button>`}).join("");
+}
+function go(k){if(k<0||k>=S.length||k>far)return;i=k;render();window.scrollTo({top:0,behavior:"smooth"})}
+function prev(){go(i-1)}
+function next(){if(!ans[i])return;if(i>=S.length-1)return finish();far=Math.max(far,i+1);go(i+1)}
 
 function wireLinks(){
   const sb=$("sb");
@@ -501,13 +565,15 @@ function wireLinks(){
 }
 
 function answer(a){
-  if(!$("fb").classList.contains("hidden"))return;
-  const s=S[order[i]],ok=a===s.ans;
-  if(ok)hits++;
-  if(s.ans!=="ok"&&a!=="ok")blocked++;
-  ans.push({s,a,ok});
-  $("hits").textContent=hits;
-  document.querySelectorAll(".ch").forEach(b=>{b.disabled=true;if(b.dataset.a===a)b.classList.add("pick")});
+  if(ans[i])return;
+  const s=S[i];ans[i]={s,a,ok:a===s.ans};
+  feedback(true);nav();
+}
+
+function feedback(fresh){
+  const {s,a,ok}=ans[i];
+  $("hits").textContent=hitsN();$("bar").style.width=(ans.filter(Boolean).length/S.length*100)+"%";
+  document.querySelectorAll(".ch").forEach(b=>{b.disabled=true;b.classList.toggle("pick",b.dataset.a===a)});
   const fr=$("frame");if(fr){fr.classList.add("reveal");if(s.ans==="ok")fr.classList.add("okmsg")}
   const near=(!ok&&s.ans==="ver"&&a==="rep")||(!ok&&s.ans==="rep"&&a==="ver")||(!ok&&s.ans==="ok"&&a==="ver");
   let head;
@@ -518,30 +584,79 @@ function answer(a){
   else head="Esta era legítima. Na dúvida, reportar não é falta grave, mas vale reconhecer os sinais de uma mensagem normal.";
   const fb=$("fb");fb.className="fb "+(ok||near?"good":"bad");
   fb.innerHTML=`<h3>${head}</h3><p><span class="letter">${s.letter}</span><b>Resposta esperada: ${LABEL[s.ans]}.</b> ${s.why}</p>
-   <ul class="clues ${s.ans==="ok"?"":"bad"}">${s.clues.map((c,k)=>`<li><b>${k+1}</b><span>${c}</span></li>`).join("")}</ul>
-   <p style="font-size:13px;color:#555;margin-top:6px">Os números na tela mostram onde estava cada pista.</p>
-   <div class="next"><button class="bp" id="nx" onclick="next()">${i===S.length-1?"Ver resultado":"Próxima situação"} →</button></div>`;
-  $("nx").focus({preventScroll:true});fb.scrollIntoView({behavior:"smooth",block:"nearest"});
+   <ul class="clues ${s.ans==="ok"?"":"bad"}">${s.clues.map((c,k)=>`<li tabindex="0" data-pista="${k+1}"><b>${k+1}</b><span>${c}</span></li>`).join("")}</ul>
+   <p class="tiphint">Passe o mouse ou toque nos números da tela para ver cada pista.</p>`;
+  wireClues();
+  if(fresh){$("nx").focus({preventScroll:true});fb.scrollIntoView({behavior:"smooth",block:"nearest"})}
 }
-function next(){if(i>=S.length-1)return finish();i++;render();window.scrollTo({top:0,behavior:"smooth"})}
+
+/* ---------- dicas sobre as pistas ---------- */
+let tipEl=null;
+function clueText(n){const s=S[i];return s&&s.clues[n-1]||""}
+function showTip(el){
+  const n=+el.dataset.clue,t=clueText(n);if(!t)return;
+  const tip=$("tip"),ok=S[i].ans==="ok";
+  tip.className=ok?"ok":"";
+  tip.innerHTML=`<span class="n">${n}</span><span><span class="k">${ok?"Sinal de mensagem normal":"Ponto de atenção"}</span>${esc(t)}</span>`;
+  tip.style.left="0px";tip.style.top="0px";tip.classList.add("on");tip.setAttribute("aria-hidden","false");
+  const r=el.getBoundingClientRect(),w=tip.offsetWidth,hgt=tip.offsetHeight,vw=document.documentElement.clientWidth;
+  let x=Math.min(Math.max(12,r.left+r.width/2-w/2),vw-w-12),y=r.top-hgt-12,below=false;
+  if(y<8){y=r.bottom+12;below=true}
+  tip.classList.toggle("below",below);
+  tip.style.left=x+"px";tip.style.top=y+"px";
+  tip.style.setProperty("--ax",Math.min(Math.max(16,r.left+r.width/2-x),w-16)+"px");
+  tipEl=el;
+}
+function hideTip(){const tip=$("tip");if(!tip)return;tip.classList.remove("on");tip.setAttribute("aria-hidden","true");tipEl=null}
+function pulse(el){el.classList.remove("hot");void el.offsetWidth;el.classList.add("hot")}
+function wireClues(){
+  document.querySelectorAll("#mock [data-clue]").forEach(el=>{
+    if(el.dataset.w)return;el.dataset.w=1;
+    if(!el.hasAttribute("tabindex"))el.setAttribute("tabindex","0");
+    el.setAttribute("aria-label",`Pista ${el.dataset.clue}: ${clueText(+el.dataset.clue)}`);
+    el.addEventListener("mouseenter",()=>{if(fine())showTip(el)});
+    el.addEventListener("mouseleave",()=>{if(fine())hideTip()});
+    el.addEventListener("focus",()=>showTip(el));
+    el.addEventListener("blur",hideTip);
+    el.addEventListener("click",e=>{if(!el.closest(".reveal"))return;if(tipEl===el&&!fine())hideTip();else showTip(el)});
+  });
+  document.querySelectorAll("#fb [data-pista]").forEach(li=>{
+    const t=()=>document.querySelector(`#mock [data-clue="${li.dataset.pista}"]`);
+    const go=()=>{const el=t();if(!el)return;el.scrollIntoView({behavior:"smooth",block:"center"});pulse(el);setTimeout(()=>showTip(el),350)};
+    li.addEventListener("click",go);li.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
+    li.addEventListener("mouseenter",()=>{const el=t();if(el&&fine())pulse(el)});
+  });
+}
+const fine=()=>window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+document.addEventListener("click",e=>{if(tipEl&&!e.target.closest("[data-clue]")&&!e.target.closest("[data-pista]"))hideTip()},true);
+window.addEventListener("scroll",()=>{if(tipEl)showTip(tipEl)},{passive:true});
+window.addEventListener("resize",()=>{if(tipEl)showTip(tipEl)});
 
 function finish(){
-  clearInterval(tick);const el=Math.floor((Date.now()-t0)/1000),p=Math.round(hits/S.length*100);
+  hideTip();clearInterval(tick);if(!tEnd)tEnd=Date.now();const el=Math.floor((tEnd-t0)/1000),hits=hitsN(),p=Math.round(hits/S.length*100);
+  const golpes=S.filter(s=>s.ans!=="ok").length,blocked=ans.filter(x=>x&&x.s.ans!=="ok"&&x.a!=="ok").length;
   $("rhit").textContent=`${hits}/${S.length}`;$("rpct").textContent=`${p}% de acerto`;$("rblock").textContent=`${blocked}/${golpes}`;$("rtime").textContent=fmt(el);
   let g,d,t,l;
   if(p>=90){g="Sentinela";d="Decide bem sob pressão.";t="Excelente.";l="Você reconheceu os golpes e não desconfiou do que era legítimo. Ajude um colega: mostre a ele o caminho do botão de reporte e o e-mail da ETIR."}
   else if(p>=70){g="Atento";d="Bom resultado; revise os itens marcados.";t="Bom trabalho.";l="Você acertou a maior parte. Os pontos de atenção costumam ser pedidos de autoridade e mensagens no Teams ou no celular, onde a gente desconfia menos."}
   else{g="Em treino";d="Vale refazer depois de rever a PAUSA.";t="Missão concluída.";l="Os golpes estão difíceis de perceber, e por isso o método importa mais do que o olho treinado: pare diante da pressão e confirme por um caminho que você já tinha."}
   $("rgrade").textContent=g;$("rgd").textContent=d;$("rt").textContent=t;$("rl").textContent=l;
-  $("rev").innerHTML=ans.map((x,k)=>`<div class="ri"><div><div class="t">${k+1}. ${esc(x.s.title)}</div><div class="m">Sua escolha: ${LABEL[x.a]} · Esperado: ${LABEL[x.s.ans]}</div></div><span class="bd ${x.ok?"g":"r"}">${x.ok?"certo":"revisar"}</span></div>`).join("");
+  $("rev").innerHTML=ans.map((x,k)=>`<button class="ri" data-act="rev:${k}"><div><div class="t">${k+1}. ${esc(x.s.title)}</div><div class="m">Sua escolha: ${LABEL[x.a]} · Esperado: ${LABEL[x.s.ans]}</div></div><span class="bd ${x.ok?"g":"r"}">${x.ok?"certo":"revisar"}</span></button>`).join("");
   show("res");
 }
 
 document.addEventListener("keydown",e=>{
   if($("quiz").classList.contains("hidden"))return;
-  if(!$("fb").classList.contains("hidden")){if(e.key==="Enter"&&document.activeElement.id!=="nx")next();return}
+  if(e.key==="Escape"){hideTip();return}
+  if(e.key==="ArrowLeft"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){prev();return}
+  if(e.key==="ArrowRight"){next();return}
+  if(ans[i]){if(e.key==="Enter"&&!document.activeElement.closest("button,[data-clue],[data-pista]"))next();return}
   const m={"1":"ok","2":"rep","3":"ver"}[e.key];if(m)answer(m);
 });
+document.addEventListener("click",function(ev){var b=ev.target.closest("[data-act]");if(!b||b.disabled)return;var a=b.dataset.act;
+ if(a==="start")start();else if(a==="next")next();else if(a==="prev")prev();else if(a==="print")window.print();
+ else if(a.indexOf("ans:")===0)answer(a.slice(4));else if(a.indexOf("go:")===0)go(+a.slice(3));
+ else if(a.indexOf("rev:")===0){show("quiz");go(+a.slice(4))}});
 </script>
 </body>
 </html>
